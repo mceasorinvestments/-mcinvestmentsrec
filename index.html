@@ -40,7 +40,7 @@
 .stat{display:flex;gap:10px}.stat div{flex:1;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;text-align:center}.stat b{font-size:20px;display:block}
 .farm-table{width:100%;border-collapse:collapse;font-size:13px}.farm-table th{background:#0a1f44;color:#fff;padding:8px}.farm-table td{padding:6px;border-bottom:1px solid #eee}.farm-table input{width:100%;padding:8px;border:1.5px solid #dbe2ea;border-radius:7px;font-size:13px}
 @media print{body{padding:0}.topbar,.bottom-wrap,.action-row{display:none!important}.detail{position:static;display:block!important}}
-</style></head><body>
+</style></head><j>
 <div class="topbar"><button onclick="toggleMenu()" style="background:none;border:none;color:#fff;font-size:26px">☰</button><div style="flex:1"><b>Mc investments'</b><small>Wangobo Namwiwa Kaliro</small><small>mceasorinvestments@gmail.com | Hotline: 0705313930 | WhatsApp: 0700916953</small></div></div>
 <!-- SECTION: HOME -->
 <div id="HomePage" class="page active"><div class="card"><h2>Dashboard</h2><div class="stat"><div><b id="dashTotal">0</b><span class="muted">Total</span></div><div><b id="dashPending">0</b><span class="muted">Pending</span></div><div><b id="dashApproved">0</b><span class="muted">Approved</span></div></div><div class="btn-row"><button onclick="switchPage('newPage','navNew')" class="btn-pri">+ New Application</button></div><div class="btn-row"><button onclick="switchPage('approvePage','navApprove')" class="btn-outline">Approve Centre</button><button onclick="sync()" class="btn-outline">Refresh</button></div></div>
@@ -48,7 +48,7 @@
 <div id="enterStockPanel" style="display:none" class="card"><h3>Enter Stock - Manual</h3><p class="muted">Comma OR new line: 80020037,803893 — Goes to View Scanned</p><div class="field"><textarea id="enterStockInput" rows="4" placeholder="80020037,803893,804748"></textarea></div><button onclick="saveEnterStock()" class="btn-pri">Save Stock To View Scanned</button><div id="poolListBox" style="margin-top:10px"></div><button onclick="closeEnterStock()" class="btn-outline" style="margin-top:8px">Close</button></div>
 <div id="allocatePanel" style="display:none" class="card"><h3>Allocate Stock To Agent</h3><p class="muted">Moves from View Scanned → Agent In Stock</p><div class="field"><label>Select Agent</label><select id="allocAgent"></select></div><div class="field"><label>Select Stock From View Scanned</label><div id="allocStockList" style="max-height:220px;overflow:auto;background:#f8fafc;padding:8px;border-radius:8px"></div></div><button onclick="doAllocate()" class="btn-pri">Allocate Selected</button><button onclick="closeAllocate()" class="btn-outline" style="margin-top:8px">Close</button></div>
 <div id="scannedPanel" style="display:none" class="card"><h3>View Scanned — Central Stock Store</h3><p id="scannedMeta" class="muted"></p><div id="scannedListBox"></div><div class="btn-row"><button onclick="shareScanned()" class="btn-outline">Share</button><button onclick="downloadScannedPDF()" class="btn-outline">PDF</button><button onclick="printScanned()" class="btn-outline">Print</button><button onclick="clearScanned()" class="btn-outline" style="color:#dc2626">Clear</button><button onclick="closeScanned()" class="btn-outline">Close</button></div><div class="field" style="margin-top:10px"><label>Manual Scan</label><input id="manualScanInput" placeholder="Type number + Enter"></div></div>
-<div class="card"><h3>Farm Records</h3><p class="muted">Farm inputs, costs & totals — saved to Supabase</p><div class="btn-row"><button onclick="switchPage('farmPage','navFarm')" class="btn-pri">Farm Records</button></div></div>
+<div class="card"><h3>Other Records</h3><p class="muted">Farm inputs, costs & totals — saved to Supabase</p><div class="btn-row"><button onclick="switchPage('farmPage','navFarm')" class="btn-pri">Other Records</button></div></div>
 <div class="card"><h3>Settings</h3><button onclick="openSettings()" class="btn-outline">Open Settings</button></div></div>
 <!-- SECTION: NEW APPLICATION -->
 <div id="newPage" class="page"><div class="tab-btns"><button id="tabCustomerBtn" class="active-gold" onclick="switchTab('customers')">Customers</button><button id="tabBailmentBtn" onclick="switchTab('bailment')">Bailment</button><button id="tabShareBtn" onclick="switchTab('share')">Share</button></div>
@@ -63,7 +63,7 @@
 <div id="agreeDetail" class="detail"><div id="agreeDetailHead"></div><div id="detailContent"></div><div class="action-row"><button onclick="shareCur()" style="background:#0a1f44">Share</button><button onclick="dlCur()" style="background:#0a1f44">PDF</button><button onclick="printCur()" style="background:#64748b">Print</button><button onclick="closeAgreeDetail()" style="background:#64748b">Close</button></div></div>
 <div class="card"><b>Investment Dashboard</b><div class="muted">Share investments - totals, graph, max/min</div><button onclick="openDash()" class="btn-pri" style="margin-top:10px">📊 Open Investment Dashboard</button></div>
 <!-- SECTION: FARM PAGE -->
-<div id="farmPage" class="page"><h2>Farm Records</h2><p class="muted">Farm inputs, costs & totals</p>
+<div id="farmPage" class="page"><h2>Other Records</h2><p class="muted">Farm inputs, costs & totals</p>
 <div class="card" id="farmCreateBtnCard"><button onclick="showFarmHeaderForm()" class="btn-pri">+ Create New Record</button><button onclick="loadFarmRecords()" class="btn-outline" style="margin-top:8px;width:100%">Refresh Records</button></div>
 <div class="card" id="farmHeaderForm" style="display:none"><h3>Enter Record Header</h3><div class="field"><label>Enter Record Header (H1)</label><input id="farmH1" placeholder="e.g. MAIZE SEASON 2026"></div><div class="field"><label>Enter Header (H2)</label><input id="farmH2" placeholder="e.g. Wangobo Farm - Plot A"></div><div class="field"><label>Enter Header (H3)</label><input id="farmH3" placeholder="e.g. Season: Jan - Apr 2026"></div><button onclick="createFarmRecord()" class="btn-pri">Create</button><button onclick="hideFarmHeaderForm()" class="btn-outline" style="margin-top:8px;width:100%">Cancel</button></div>
 <div class="card" id="farmEntryCard" style="display:none"><div id="farmHeadersShow" style="text-align:center"></div><div style="overflow:auto"><table class="farm-table"><thead><tr><th>No.</th><th>Input</th><th>Quantity</th><th>Unit Price</th><th>Total Price</th><th>Date / Time</th><th></th></tr></thead><tbody id="farmRows"></tbody></table></div><div class="btn-row"><button onclick="addFarmRow()" class="btn-navy">+ Add New</button><button onclick="saveFarmRecord()" class="btn-green" style="flex:1">Save Record</button></div><div style="background:#0a1f44;color:#fff;display:flex;justify-content:space-between;padding:14px;border-radius:10px;margin-top:12px"><span>Total:</span><b id="farmTotal" style="color:#C5A028">UGX 0</b></div><div class="field" style="margin-top:10px"><label>Total (Auto - Sum of Total Price)</label><input id="farmTotalInput" readonly></div></div>
@@ -85,7 +85,7 @@
 <button onclick="goMenu('newPage','navNew')" style="text-align:left;background:#1e3a5f;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800">New Application</button>
 <button onclick="goMenu('approvePage','navApprove')" style="text-align:left;background:#1e3a5f;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800">Approve Centre</button>
 <button onclick="goMenu('agreementsPage','navAgree')" style="text-align:left;background:#1e3a5f;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800">Agreements</button>
-<button onclick="goMenu('farmPage','navFarm')" style="text-align:left;background:#1e3a5f;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800">Farm Records</button>
+<button onclick="goMenu('farmPage','navFarm')" style="text-align:left;background:#1e3a5f;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800">Other Records</button>
 <button onclick="toggleMenu();openSettings()" style="text-align:left;background:#fff;color:#0a1f44;border:none;padding:13px;border-radius:10px;font-weight:900">Settings</button>
 <button onclick="toggleMenu();openMedia()" style="text-align:left;background:#1e3a5f;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800">Upload / View Photos</button>
 <button onclick="toggleMenu();openDM()" style="text-align:left;background:#fff;color:#0a1f44;border:none;padding:13px;border-radius:10px;font-weight:900">Direct Message</button></div>
@@ -111,7 +111,7 @@
 <div id="settingsPanel" style="display:none;position:fixed;inset:0;background:#fff;z-index:120;padding:16px;overflow:auto"><h2>Settings</h2><div class="field"><label>New Password</label><input id="newPass1" type="password"></div><div class="field"><label>Confirm Password</label><input id="newPass2" type="password"></div><button onclick="changePass()" class="btn-navy">Change Password</button><div class="field" style="margin-top:12px"><label>Messenger API Key (BulkSMS)</label><input id="bulkApiKey" type="password" placeholder="Paste API Key"></div><button onclick="saveKey()" class="btn-navy">Save API Key</button><div class="field" style="margin-top:12px"><label>Cashier Name</label><input id="cashierName" placeholder="Cashier Name"></div><button onclick="doLogout()" style="background:#dc2626;color:#fff;border:none;padding:10px 14px;border-radius:8px;font-weight:800;margin-top:8px">Logout / Lock</button><button onclick="closeSettings()" class="btn-outline" style="margin-left:6px">Close</button></div>
 <!-- SECTION: LOGIN -->
 <div id="lockScreen"><h2>Mc investments'</h2><p>Enter password to unlock</p><input id="lockPass" type="password" placeholder="Password"><button onclick="unlockApp()" class="btn-pri" style="width:80%;margin-top:10px">Unlock</button><p id="lockErr" style="color:#fca5a5"></p><small>Default 1234 if never changed</small></div>
-<div class="bottom-wrap"><div class="bottom-nav"><button id="navHome" class="active" onclick="switchPage('HomePage','navHome')">Home</button><button id="navNew" onclick="switchPage('newPage','navNew')">New</button><button id="navApprove" onclick="switchPage('approvePage','navApprove')">Approve</button><button id="navAgree" onclick="switchPage('agreementsPage','navAgree')">Agreements</button><button id="navFarm" onclick="switchPage('farmPage','navFarm')">Farm</button></div><div class="intention-bar">M.CEASOR RECORDS</div></div>
+<div class="bottom-wrap"><div class="bottom-nav"><button id="navHome" class="active" onclick="switchPage('HomePage','navHome')">Home</button><button id="navNew" onclick="switchPage('newPage','navNew')">New</button><button id="navApprove" onclick="switchPage('approvePage','navApprove')">Approve</button><button id="navAgree" onclick="switchPage('agreementsPage','navAgree')">Agreements</button><button id="navFarm" onclick="switchPage('farmPage','navFarm')">Other</button></div><div class="intention-bar">M.CEASOR RECORDS</div></div>
 <script src="https://unpkg.com/html5-qrcode"></script>
 <script>
 // === SECTION: CORE ===
@@ -365,7 +365,7 @@ if ('serviceWorker' in navigator) {
 function _pi(f){f=String(f||'Monthly');return f==='Daily'?1:f==='Weekly'?7:30}
 function _pd(s){if(!s)return null;var d=new Date(s);if(!isNaN(d))return d;var m=String(s).match(/(\d+)\/(\d+)\/(\d+)/);if(m)return new Date(+m[3],+m[2]-1,+m[1]);return null}
 function _fd(d){return d?d.toLocaleDateString('en-GB'):''}
-function payStatus(d){var iv=_pi(d.pay_freq),st=_pd(d.start_date)||_pd(d.date)||new Date(),en=_pd(d.end_date);var today=new Date();today.setHours(0,0,0,0);st.setHours(0,0,0,0);var limit=en&&en>today?en:today;var dues=[];for(var dt=new Date(st.getTime()+iv*864e5);dues.length<366;dt=new Date(dt.getTime()+iv*864e5)){dues.push(new Date(dt));if(dt>limit)break}var pays=(d.payment_history||[]).slice().sort(function(a,b){return(_pd(a.date)||0)-(_pd(b.date)||0)});var used={};pays.forEach(function(p){var pd=_pd(p.date)||new Date();for(var i=0;i<dues.length;i++){if(used[i])continue;if(pd<new Date(dues[i].getTime()+iv*864e5)){used[i]=p;break}}});var total=pays.reduce(function(s,p){return s+fNum(p.amount)},0),cap=fNum(d.capital_contributed),arrears=0;dues.forEach(function(due,i){if(!used[i]&&today>=new Date(due.getTime()+iv*864e5))arrears++});var label,cls;if(cap>0&&pays.some(function(p){return fNum(p.amount)>=cap})){label='Completed';cls='#2563eb'}else if(arrears>0){label='Arrears: '+arrears+(d.pay_freq==='Weekly'?' wk':d.pay_freq==='Daily'?' day':' month');cls='#dc2626'}else{label='Active';cls='#16a34a'}return{dues:dues,used:used,label:label,color:cls,total:total,cap:cap,iv:iv,st:st}}
+function payStatus(d){var iv=_pi(d.pay_freq),st=_pd(d.start_date)||_pd(d.date)||new Date(),en=_pd(d.end_date);var today=new Date();today.setHours(0,0,0,0);st.setHours(0,0,0,0);var limit=en&&en>today?en:today;var dues=[];for(var dt=new Date(st.getTime()+iv*864e5);dues.length<366;dt=new Date(dt.getTime()+iv*864e5)){dues.push(new Date(dt));if(dt>limit)break}var pays=(d.payment_history||[]).slice().sort(function(a,b){return(_pd(a.date)||0)-(_pd(b.date)||0)});var used={};pays.forEach(function(p){var pd=_pd(p.date)||new Date();var order=[],pend=-1;for(var i=0;i<dues.length;i++){if(!used[i]&&dues[i]<=pd)pend=i}if(pend>=0)order.push(pend);for(var j=pend-1;j>=0;j--){if(!used[j])order.push(j)}for(var k=0;k<dues.length;k++){if(!used[k]&&dues[k]>pd)order.push(k)}for(var o=0;o<order.length;o++){if(!used[order[o]]){used[order[o]]=p;break}}});var total=pays.reduce(function(s,p){return s+fNum(p.amount)},0),cap=fNum(d.capital_contributed),arrears=0;dues.forEach(function(due,i){if(!used[i]&&today>=new Date(due.getTime()+iv*864e5))arrears++});var label,cls;if(cap>0&&pays.some(function(p){return fNum(p.amount)>=cap})){label='Completed';cls='#2563eb'}else if(arrears>0){label='Arrears: '+arrears+(d.pay_freq==='Weekly'?' wk':d.pay_freq==='Daily'?' day':' month');cls='#dc2626'}else{label='Active';cls='#16a34a'}return{dues:dues,used:used,label:label,color:cls,total:total,cap:cap,iv:iv,st:st}}
 function pillHTML(d){if(!String(d.type||'').includes('SHARE'))return'';var s=payStatus(d);return '<div style="margin-top:8px"><button onclick="openPayStatus(\''+d.app_id+'\')" style="background:'+s.color+';color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:900">'+s.label+'</button></div>'}
 function findRec(id){return(AG||[]).find(function(x){return x.app_id===id})||(PA||[]).find(function(x){return x.app_id===id})||cur()}
 function openPayStatus(id){var d=findRec(id);if(!d)return;var s=payStatus(d),today=new Date();today.setHours(0,0,0,0);var h='<h3>Payment Status - '+esc(d.app_id)+'</h3><p>'+esc(gName(d))+' | '+esc(d.pay_freq||'')+' | Start: '+_fd(s.st)+' | End: '+_fd(_pd(d.end_date))+'<br>Total Paid: UGX '+s.total.toLocaleString()+' / Capital: UGX '+s.cap.toLocaleString()+'</p><table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="background:#0a1f44;color:#fff"><th style="padding:8px">Due Date</th><th style="padding:8px">Status</th><th style="padding:8px">TID</th><th style="padding:8px">Amount</th><th style="padding:8px">Date Paid</th></tr>';s.dues.forEach(function(due,i){var p=s.used[i],stt=p?'Paid':(today>=new Date(due.getTime()+s.iv*864e5)?'Missed':'Upcoming'),col=p?'#16a34a':stt==='Missed'?'#dc2626':'#64748b';h+='<tr style="border-bottom:1px solid #eee"><td style="padding:8px">'+_fd(due)+'</td><td style="padding:8px;color:'+col+';font-weight:900">'+stt+'</td><td style="padding:8px">'+esc(p?p.tid||'':'')+'</td><td style="padding:8px">'+(p?fNum(p.amount).toLocaleString():'')+'</td><td style="padding:8px">'+esc(p?p.date||'':'')+'</td></tr>'});h+='</table><div style="display:flex;gap:8px;margin-top:12px"><button onclick="printPayStatus(\''+d.app_id+'\')" style="flex:1;background:#0a1f44;color:#fff;padding:12px;border:none;border-radius:9px;font-weight:900">Print</button><button onclick="document.getElementById(\'payStatusPanel\').style.display=\'none\'" style="flex:1;background:#64748b;color:#fff;padding:12px;border:none;border-radius:9px;font-weight:900">Close</button></div>';var p=document.getElementById('payStatusPanel');if(!p){p=document.createElement('div');p.id='payStatusPanel';p.style.cssText='display:none;position:fixed;inset:0;background:#fff;z-index:300;overflow:auto;padding:16px';document.body.appendChild(p)}p.innerHTML=h;p.style.display='block'}
@@ -432,4 +432,526 @@ function drawPie2(){var act=0,arr=0,comp=0;ALL.forEach(function(d){var s=status2
 (function(){function wireFormer(){document.querySelectorAll('[onclick*="dashboard"],[href*="dashboard"]').forEach(function(b){if(b.dataset.dashFormer)return;b.dataset.dashFormer='1';b.removeAttribute('onclick');if(b.getAttribute('href'))b.setAttribute('href','javascript:void(0)');b.addEventListener('click',function(e){e.preventDefault();if(window.openDash)openDash()})})}setInterval(wireFormer,800);wireFormer();document.addEventListener('DOMContentLoaded',wireFormer);})();
 </script>
 <script> (function(){ try{ var dot=document.createElement('div'); dot.id='mcYellowDot'; dot.style.cssText='position:fixed;top:16px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:#FFD400;border:2px solid #B8860B;z-index:10001;display:none;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.35)'; document.body.appendChild(dot); var ov=document.createElement('div'); ov.id='mcMsgHistOv'; ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10002;display:none;overflow:auto'; ov.innerHTML='<div style="background:#fff;margin:18px 12px;border-radius:14px;padding:16px;max-width:640px;margin-left:auto;margin-right:auto"><div style="display:flex;justify-content:space-between;align-items:center"><b id="mcHistTitle" style="color:#0a1f44;font-size:17px"></b><button id="mcHistClose" style="background:#0a1f44;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-weight:900">Close</button></div><div id="mcHistBody" style="margin-top:12px;font-size:14px"></div></div>'; document.body.appendChild(ov); document.getElementById('mcHistClose').onclick=function(){ov.style.display='none'}; ov.addEventListener('click',function(e){if(e.target===ov)ov.style.display='none'}); function E(s){return typeof esc==='function'?esc(s):String(s==null?'':s)} async function openHist(){ var d=null;try{d=cur()}catch(e){} if(!d){alert('Open an agreement first');return} document.getElementById('mcHistTitle').textContent='Message History - '+(d.app_id||''); var body=document.getElementById('mcHistBody'); body.innerHTML='Loading...'; ov.style.display='block'; var h=''; h+='<div style="font-weight:900;color:#0a1f44;margin:10px 0 6px">AUTO DUE REMINDERS</div>'; try{ var r=await fetch(SUPA_URL+'reminders?app_id=eq.'+encodeURIComponent(d.app_id)+'&order=sent_date.desc',{headers:H()}); var rows=r.ok?await r.json():[]; if(rows.length){rows.forEach(function(x){h+='<div style="border:1px solid #eee;border-radius:10px;padding:10px;margin-bottom:8px"><b>'+E(x.sent_date)+'</b> <span style="color:#888">Auto due reminder</span><div style="color:#555;margin-top:4px">Sent '+E(x.created_at||'')+'</div></div>'})}else{h+='<div style="color:#999;padding:8px">No auto due reminders found</div>'} }catch(e){h+='<div style="color:#999;padding:8px">No auto due reminders found</div>'} h+='<div style="font-weight:900;color:#0a1f44;margin:16px 0 6px">ALL SENT MESSAGES TO THIS AGREEMENT</div>'; var all=[]; (d.sms_history||[]).forEach(function(x){all.push({date:x.date||x.dateISO||'',to:x.to||'',msg:x.msg||'',src:'SMS'})}); (d.payment_history||[]).forEach(function(x){if(x.note)all.push({date:x.date||'',to:x.contact||'',msg:x.note,src:'Payment SMS'})}); try{var lg=JSON.parse(localStorage.getItem('mc_sms_log')||'[]');lg.forEach(function(x){if((x.msg||'').indexOf(d.app_id)>=0||x.to===norm(d.owner_contact||'')){var dup=all.some(function(a){return a.msg===x.msg&&a.to===x.to});if(!dup)all.push({date:(x.date||'')+' '+(x.time||''),to:x.to||'',msg:x.msg||'',src:'Sent Log'})}})}catch(e){} if(all.length){all.reverse().forEach(function(x){h+='<div style="border:1px solid #eee;border-radius:10px;padding:10px;margin-bottom:8px"><b>'+E(x.src)+'</b> <span style="color:#888">'+E(x.date)+'</span><div style="color:#555">To: '+E(x.to)+'</div><div style="margin-top:4px">'+E(x.msg)+'</div></div>'})}else{h+='<div style="color:#999;padding:8px">No sent messages found for this agreement</div>'} body.innerHTML=h; } dot.addEventListener('click',openHist); setInterval(function(){ try{ var vis=false,els=document.querySelectorAll('h1,h2,h3,div,span,p'); for(var i=0;i<els.length;i++){var el=els[i],tx=(el.textContent||'').trim();if(tx.indexOf('Payment Status -')===0&&el.offsetHeight>0&&el.offsetHeight<70){vis=true;break}} dot.style.display=vis?'block':'none'; }catch(e){} },700); }catch(e){} })(); 
-</script> <script> (function(){try{ var btn=document.createElement('button');btn.textContent='SMS History'; btn.style.cssText='position:fixed;right:12px;bottom:58px;z-index:10001;background:#0a1f44;color:#fff;border:none;border-radius:999px;padding:8px 12px;font-weight:900;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.35)'; document.body.appendChild(btn); var ov=document.createElement('div'); ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10002;display:none;overflow:auto'; ov.innerHTML='<div style="background:#fff;margin:18px 12px;border-radius:14px;padding:16px;max-width:640px;margin-left:auto;margin-right:auto"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#0a1f44;font-size:17px">SMS History by Date</b><button id="mcDateClose" style="background:#0a1f44;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-weight:900">Close</button></div><div style="display:flex;gap:8px;margin:14px 0"><input type="date" id="mcDateIn" style="flex:1;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:15px"><button id="mcDateGo" style="background:#C5A028;color:#0a1f44;border:none;border-radius:8px;padding:10px 16px;font-weight:900">Show</button></div><div id="mcDateBody" style="font-size:14px">Pick a date</div></div>'; document.body.appendChild(ov); function E(s){return typeof esc==='function'?esc(s):String(s==null?'':s)} function findRec(id){var all=(typeof AG!=='undefined'?AG:[]).concat(typeof PA!=='undefined'?PA:[]);for(var i=0;i<all.length;i++){if(all[i].app_id===id)return all[i]}return null} async function showDate(){ var dv=document.getElementById('mcDateIn').value;var body=document.getElementById('mcDateBody'); if(!dv){body.innerHTML='Pick a date first';return} body.innerHTML='Loading...'; var h=''; h+='<div style="font-weight:900;color:#0a1f44;margin:6px 0">AUTO DUE REMINDERS - '+E(dv)+'</div>'; try{ var r=await fetch(SUPA_URL+'reminders?sent_date=eq.'+encodeURIComponent(dv)+'&order=created_at.desc',{headers:H()}); var rows=r.ok?await r.json():[]; if(rows.length){rows.forEach(function(x){var d=findRec(x.app_id);var nm=d?(typeof gName==='function'?gName(d):(d.app_id||'')):'Agreement';var ph=d?(d.owner_contact||''):' ';h+='<div style="border:1px solid #eee;border-radius:10px;padding:10px;margin-bottom:8px"><b>'+E(nm)+'</b> <span style="color:#888">'+E(x.app_id)+'</span><div style="color:#555">To: '+E(ph)+'</div><div style="color:#555">Sent: '+E(x.created_at||'')+'</div></div>'})}else{h+='<div style="color:#999;padding:8px">No auto reminders on this date</div>'} }catch(e){h+='<div style="color:#999;padding:8px">No auto reminders on this date</div>'} h+='<div style="font-weight:900;color:#0a1f44;margin:16px 0 6px">ALL SMS SENT ON THIS DATE</div>'; var all2=[]; try{var lg=JSON.parse(localStorage.getItem('mc_sms_log')||'[]');lg.forEach(function(x){if(x.date===dv)all2.push({date:x.time||'',to:x.to||'',msg:x.msg||'',src:'Sent Log'})})}catch(e){} var recs=(typeof AG!=='undefined'?AG:[]).concat(typeof PA!=='undefined'?PA:[]); recs.forEach(function(d){(d.sms_history||[]).forEach(function(x){var dd=x.dateISO||'';if(!dd&&x.date){var pd=new Date(x.date);if(!isNaN(pd))dd=pd.getFullYear()+'-'+String(pd.getMonth()+1).padStart(2,'0')+'-'+String(pd.getDate()).padStart(2,'0')}if(dd===dv){var dup=all2.some(function(a){return a.msg===x.msg&&a.to===x.to});if(!dup)all2.push({date:x.date||'',to:x.to||'',msg:x.msg||'',src:(d.app_id||'SMS')})}})}); if(all2.length){all2.reverse().forEach(function(x){h+='<div style="border:1px solid #eee;border-radius:10px;padding:10px;margin-bottom:8px"><b>'+E(x.src)+'</b> <span style="color:#888">'+E(x.date)+'</span><div style="color:#555">To: '+E(x.to)+'</div><div style="margin-top:4px">'+E(x.msg)+'</div></div>'})}else{h+='<div style="color:#999;padding:8px">No SMS sent on this date</div>'} body.innerHTML=h; } btn.onclick=function(){ov.style.display='block';var inp=document.getElementById('mcDateIn');var t=new Date();inp.value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');showDate()}; document.getElementById('mcDateGo').onclick=showDate; document.getElementById('mcDateClose').onclick=function(){ov.style.display='none'}; ov.addEventListener('click',function(e){if(e.target===ov)ov.style.display='none'}); }catch(e){}})(); </script> </body></html>  
+</script> <script> (function(){try{ var btn=document.createElement('button');btn.textContent='SMS History'; btn.style.cssText='position:fixed;right:12px;bottom:58px;z-index:10001;background:#0a1f44;color:#fff;border:none;border-radius:999px;padding:8px 12px;font-weight:900;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.35)'; document.body.appendChild(btn); var ov=document.createElement('div'); ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10002;display:none;overflow:auto'; ov.innerHTML='<div style="background:#fff;margin:18px 12px;border-radius:14px;padding:16px;max-width:640px;margin-left:auto;margin-right:auto"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#0a1f44;font-size:17px">SMS History by Date</b><button id="mcDateClose" style="background:#0a1f44;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-weight:900">Close</button></div><div style="display:flex;gap:8px;margin:14px 0"><input type="date" id="mcDateIn" style="flex:1;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:15px"><button id="mcDateGo" style="background:#C5A028;color:#0a1f44;border:none;border-radius:8px;padding:10px 16px;font-weight:900">Show</button></div><div id="mcDateBody" style="font-size:14px">Pick a date</div></div>'; document.body.appendChild(ov); function E(s){return typeof esc==='function'?esc(s):String(s==null?'':s)} function findRec(id){var all=(typeof AG!=='undefined'?AG:[]).concat(typeof PA!=='undefined'?PA:[]);for(var i=0;i<all.length;i++){if(all[i].app_id===id)return all[i]}return null} async function showDate(){ var dv=document.getElementById('mcDateIn').value;var body=document.getElementById('mcDateBody'); if(!dv){body.innerHTML='Pick a date first';return} body.innerHTML='Loading...'; var h=''; h+='<div style="font-weight:900;color:#0a1f44;margin:6px 0">AUTO DUE REMINDERS - '+E(dv)+'</div>'; try{ var r=await fetch(SUPA_URL+'reminders?sent_date=eq.'+encodeURIComponent(dv)+'&order=created_at.desc',{headers:H()}); var rows=r.ok?await r.json():[]; if(rows.length){rows.forEach(function(x){var d=findRec(x.app_id);var nm=d?(typeof gName==='function'?gName(d):(d.app_id||'')):'Agreement';var ph=d?(d.owner_contact||''):' ';h+='<div style="border:1px solid #eee;border-radius:10px;padding:10px;margin-bottom:8px"><b>'+E(nm)+'</b> <span style="color:#888">'+E(x.app_id)+'</span><div style="color:#555">To: '+E(ph)+'</div><div style="color:#555">Sent: '+E(x.created_at||'')+'</div></div>'})}else{h+='<div style="color:#999;padding:8px">No auto reminders on this date</div>'} }catch(e){h+='<div style="color:#999;padding:8px">No auto reminders on this date</div>'} h+='<div style="font-weight:900;color:#0a1f44;margin:16px 0 6px">ALL SMS SENT ON THIS DATE</div>'; var all2=[]; try{var lg=JSON.parse(localStorage.getItem('mc_sms_log')||'[]');lg.forEach(function(x){if(x.date===dv)all2.push({date:x.time||'',to:x.to||'',msg:x.msg||'',src:'Sent Log'})})}catch(e){} var recs=(typeof AG!=='undefined'?AG:[]).concat(typeof PA!=='undefined'?PA:[]); recs.forEach(function(d){(d.sms_history||[]).forEach(function(x){var dd=x.dateISO||'';if(!dd&&x.date){var pd=new Date(x.date);if(!isNaN(pd))dd=pd.getFullYear()+'-'+String(pd.getMonth()+1).padStart(2,'0')+'-'+String(pd.getDate()).padStart(2,'0')}if(dd===dv){var dup=all2.some(function(a){return a.msg===x.msg&&a.to===x.to});if(!dup)all2.push({date:x.date||'',to:x.to||'',msg:x.msg||'',src:(d.app_id||'SMS')})}})}); if(all2.length){all2.reverse().forEach(function(x){h+='<div style="border:1px solid #eee;border-radius:10px;padding:10px;margin-bottom:8px"><b>'+E(x.src)+'</b> <span style="color:#888">'+E(x.date)+'</span><div style="color:#555">To: '+E(x.to)+'</div><div style="margin-top:4px">'+E(x.msg)+'</div></div>'})}else{h+='<div style="color:#999;padding:8px">No SMS sent on this date</div>'} body.innerHTML=h; } btn.onclick=function(){ov.style.display='block';var inp=document.getElementById('mcDateIn');var t=new Date();inp.value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');showDate()}; document.getElementById('mcDateGo').onclick=showDate; document.getElementById('mcDateClose').onclick=function(){ov.style.display='none'}; ov.addEventListener('click',function(e){if(e.target===ov)ov.style.display='none'}); }catch(e){}})(); </script> <script> (function(){ var cache=null; function norm(s){return (s||'').toString().toLowerCase().replace(/\s+/g,' ').trim();} function num(s){return parseFloat((s||'').toString().replace(/[^0-9.\-]/g,''))||0;} function pick(d,ws){  var ks=Object.keys(d||{});  for(var w=0;w<ws.length;w++){   for(var i=0;i<ks.length;i++){    if(ks[i].toLowerCase().indexOf(ws[w])>=0){     var v=d[ks[i]];     if(v!==undefined&&v!==null&&v!=='')return v;    }   }  }  return ''; } function srcRecs(){  var out=[];  try{if(typeof AG!=='undefined'&&AG&&AG.length)out=out.concat(AG);}catch(e){}  try{if(typeof ALL!=='undefined'&&ALL&&ALL.length)out=out.concat(ALL);}catch(e){}  try{if(typeof PA!=='undefined'&&PA&&PA.length)out=out.concat(PA);}catch(e){}  if(cache)out=out.concat(cache);  return out; } function byId(id){  var all=srcRecs(),t=(id||'').trim().toUpperCase();  if(!t)return null;  for(var i=0;i<all.length;i++){   var d=all[i];   if(d&&(d.app_id||'').toString().trim().toUpperCase()===t)return d;  }  return null; } function loadCache(){  try{   if(typeof SUPA_URL==='undefined'||typeof SUPA_KEY==='undefined')return;   fetch(SUPA_URL+'agreements?select=*&order=created_at.asc',{headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY}})   .then(function(r){return r.json();})   .then(function(rows){    if(!rows||typeof rows.length!=='number')return;    cache=rows.map(function(x){var d=x.data||{};d.app_id=x.app_id;return d;});   }).catch(function(){});  }catch(e){} } function profitOf(d,cap){  var v=pick(d,['profit','interest','return']);  if(v===''||v===undefined||v===null)return '-';  var pct=(typeof v==='string'&&v.indexOf('%')>=0);  var n=num(v);if(!n)return '-';  var o;  if(!pct&&n>0&&n<1)o=Math.round(cap*n);  else if(pct||n<=100)o=Math.round(cap*n/100);  else o=Math.round(n);  return 'UGX '+o.toLocaleString('en-US'); } function freqOf(d){  var v=pick(d,['freq','period','interval','cycle']);  if(v===''||v===undefined||v===null)return '-';  var s=(''+v).trim(),n=parseInt(s,10);  if((''+n)===s){   if(n===7)return 'Weekly';   if(n===14)return 'Fortnightly';   if(n===30||n===31)return 'Monthly';   if(n===1)return 'Daily';  }  return s; } function findTable(){  var ts=document.querySelectorAll('table');  for(var i=0;i<ts.length;i++){   var hr=ts[i].querySelector('tr');if(!hr)continue;   var hs=[];   for(var j=0;j<hr.children.length;j++)hs.push(norm(hr.children[j].textContent));   if(hs.indexOf('capital')>=0&&hs.indexOf('date')>=0)return ts[i];  }  return null; } function colIdx(hr,txt){  for(var j=0;j<hr.children.length;j++){   if(norm(hr.children[j].textContent)===txt)return j;  }  return -1; } function apply(){  var t=findTable();if(!t)return;  var hr=t.querySelector('tr');if(!hr)return;  var ci=colIdx(hr,'capital');if(ci<0)return;  var ii=colIdx(hr,'id');  if(colIdx(hr,'profit owed')<0){   var p=document.createElement('th');p.textContent='Profit Owed';   var f=document.createElement('th');f.textContent='Freq';   var ref=hr.children[ci+1]||null;   hr.insertBefore(p,ref);   hr.insertBefore(f,ref);  }  var hc=hr.children.length;  var rows=t.querySelectorAll('tr');  for(var i=1;i<rows.length;i++){   var cells=rows[i].children;   if(cells.length<=ci)continue;   var cap=num(cells[ci].textContent);   var d=null;   if(ii>=0&&cells[ii])d=byId(cells[ii].textContent);   var pv=d?profitOf(d,cap):'-';   var fv=d?freqOf(d):'-';   if(cells.length>=hc){    cells[ci+1].textContent=pv;    cells[ci+2].textContent=fv;   }else{    var pc=document.createElement('td');pc.textContent=pv;    var fc=document.createElement('td');fc.textContent=fv;    var ref2=cells[ci+1]||null;    rows[i].insertBefore(pc,ref2);    rows[i].insertBefore(fc,ref2);   }  } } function esc(s){return (s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');} function fmt(n){return 'UGX '+Math.round(n).toLocaleString('en-US');} var crcTab=null; function crc32(u8){  if(!crcTab){   crcTab=[];   for(var n=0;n<256;n++){    var c=n;    for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);    crcTab[n]=c>>>0;   }  }  var c=0xFFFFFFFF;  for(var i=0;i<u8.length;i++)c=crcTab[(c^u8[i])&255]^(c>>>8);  return (c^0xFFFFFFFF)>>>0; } function u16(v){var b=new Uint8Array(2);new DataView(b.buffer).setUint16(0,v,true);return b;} function u32(v){var b=new Uint8Array(4);new DataView(b.buffer).setUint32(0,v>>>0,true);return b;} function cat(parts){  var len=0;parts.forEach(function(p){len+=p.length;});  var out=new Uint8Array(len),o=0;  parts.forEach(function(p){out.set(p,o);o+=p.length;});  return out; } function enc(s){return new TextEncoder().encode(s);} function makeZip(files){  var locals=[],centrals=[],offset=0;  files.forEach(function(f){   var name=enc(f.name),data=f.data,crc=crc32(data);   var lh=cat([u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),name,data]);   locals.push(lh);   var ch=cat([u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset),name]);   centrals.push(ch);offset+=lh.length;  });  var cd=cat(centrals);  var end=cat([u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cd.length),u32(offset),u16(0)]);  return cat(locals.concat([cd,end])); } function downloadOfficial(t){  var rows=t.querySelectorAll('tr');  var hr=rows[0],headers=[];  for(var j=0;j<hr.children.length;j++)headers.push(norm(hr.children[j].textContent));  var capI=headers.indexOf('capital');  var profI=headers.indexOf('profit owed');  var sumCap=0,sumProfit=0;  for(var i=1;i<rows.length;i++){   var c=rows[i].children;   if(capI>=0&&c[capI])sumCap+=num(c[capI].textContent);   if(profI>=0&&c[profI])sumProfit+=num(c[profI].textContent);  }  var now=new Date();  var xml='';  xml+='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';  xml+='<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>';  xml+='<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/><w:color w:val="0A1F44"/><w:sz w:val="44"/></w:rPr><w:t>Mc Investments</w:t></w:r></w:p>';  xml+='<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/><w:color w:val="8A6D00"/><w:sz w:val="20"/></w:rPr><w:t>INVESTMENT DASHBOARD - SHARE AGREEMENTS ONLY</w:t></w:r></w:p>';  xml+='<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="12" w:color="B8860B"/></w:pBdr></w:pPr></w:p>';  xml+='<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:color w:val="595959"/><w:sz w:val="18"/></w:rPr><w:t>Generated on '+esc(now.toLocaleString('en-GB'))+'</w:t></w:r></w:p>';  xml+='<w:p></w:p>';  xml+='<w:tbl><w:tblPr><w:tblBorders>';  xml+='<w:top w:val="single" w:sz="4" w:color="B0B7C3"/><w:left w:val="single" w:sz="4" w:color="B0B7C3"/><w:bottom w:val="single" w:sz="4" w:color="B0B7C3"/>';  xml+='<w:right w:val="single" w:sz="4" w:color="B0B7C3"/><w:insideH w:val="single" w:sz="4" w:color="B0B7C3"/><w:insideV w:val="single" w:sz="4" w:color="B0B7C3"/>';  xml+='</w:tblBorders></w:tblPr>';  for(var r=0;r<rows.length;r++){   var cells=rows[r].children;   xml+='<w:tr>';   for(var c2=0;c2<cells.length;c2++){    var cellTxt=esc((cells[c2].textContent||'').replace(/\s+/g,' ').trim());    if(r===0){     xml+='<w:tc><w:tcPr><w:shd w:fill="0A1F44"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/><w:color w:val="FFFFFF"/><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">';     xml+=cellTxt;     xml+='</w:t></w:r></w:p></w:tc>';    }else if(r%2===0){     xml+='<w:tc><w:tcPr><w:shd w:fill="F2F5F9"/></w:tcPr><w:p><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">';     xml+=cellTxt;     xml+='</w:t></w:r></w:p></w:tc>';    }else{     xml+='<w:tc><w:p><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">';     xml+=cellTxt;     xml+='</w:t></w:r></w:p></w:tc>';    }   }   xml+='</w:tr>';  }  xml+='<w:tr>';  for(var j2=0;j2<headers.length;j2++){   var tv='';   if(j2===0)tv='TOTAL';   else if(j2===capI)tv=fmt(sumCap);   else if(j2===profI)tv=fmt(sumProfit);   xml+='<w:tc><w:tcPr><w:shd w:fill="D9E2EC"/></w:tcPr><w:p><w:r><w:rPr><w:b/><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">';   xml+=esc(tv);   xml+='</w:t></w:r></w:p></w:tc>';  }  xml+='</w:tr>';  xml+='</w:tbl>';  xml+='<w:p></w:p>';  xml+='<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:color w:val="595959"/><w:sz w:val="16"/></w:rPr><w:t>Generated by Mc Investments System | M.CEASOR RECORDS</w:t></w:r></w:p>';  xml+='<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720"/></w:sectPr>';  xml+='</w:body></w:document>';  var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';  ct+='<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">';  ct+='<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>';  ct+='<Default Extension="xml" ContentType="application/xml"/>';  ct+='<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>';  ct+='</Types>';  var rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';  rels+='<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">';  rels+='<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>';  rels+='</Relationships>';  var files=[];  files.push({name:'[Content_Types].xml',data:enc(ct)});  files.push({name:'_rels/.rels',data:enc(rels)});  files.push({name:'word/document.xml',data:enc(xml)});  var zip=makeZip(files);  var blob=new Blob([zip],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});  var ds=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');  var a=document.createElement('a');  a.href=URL.createObjectURL(blob);  a.download='MC_Investments_'+ds+'.docx';  document.body.appendChild(a);a.click();a.remove(); } function ensureBtn(){  var t=findTable();if(!t)return;  var b=document.getElementById('mcDashPrintBtn');  if(!b){   b=document.createElement('button');   b.id='mcDashPrintBtn';   b.style.cssText='display:block;margin:8px 0;background:#0a1f44;color:#fff;border:none;border-radius:8px;padding:10px 16px;font-weight:900;cursor:pointer';   if(t.parentNode)t.parentNode.insertBefore(b,t);  }  b.textContent='Print (Official .docx)';  b.onclick=function(){var tt=findTable();if(tt)downloadOfficial(tt);}; } setTimeout(loadCache,15000); setInterval(apply,1200); setInterval(ensureBtn,1500); apply(); ensureBtn(); })(); </script> <script> (function(){ function norm(s){return (s||'').toString().toLowerCase().replace(/\s+/g,' ').trim();} function num(s){return parseFloat((s||'').toString().replace(/[^0-9.\-]/g,''))||0;} function esc(s){return (s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');} function fmt(n){return 'UGX '+Math.round(n).toLocaleString('en-US');} function findTable(){  var ts=document.querySelectorAll('table');  for(var i=0;i<ts.length;i++){   var hr=ts[i].querySelector('tr');if(!hr)continue;   var hs=[];   for(var j=0;j<hr.children.length;j++)hs.push(norm(hr.children[j].textContent));   if(hs.indexOf('capital')>=0&&hs.indexOf('date')>=0)return ts[i];  }  return null; } function keyFor(f){  var l=(f||'').toLowerCase();  if(l.indexOf('week')>=0)return 'Weekly';  if(l.indexOf('day')>=0||l.indexOf('daily')>=0)return 'Daily';  if(l.indexOf('month')>=0)return 'Monthly';  if(l.indexOf('fortnight')>=0)return 'Fortnightly';  return (f||'Unknown').trim()||'Unknown'; } function render(){  var t=findTable();if(!t||!t.parentNode)return;  var hr=t.querySelector('tr');if(!hr)return;  var hs=[];  for(var j=0;j<hr.children.length;j++)hs.push(norm(hr.children[j].textContent));  var fi=hs.indexOf('freq'),pi=hs.indexOf('profit owed');  if(fi<0||pi<0)return;  var map={'Weekly':{v:0,n:0},'Daily':{v:0,n:0},'Monthly':{v:0,n:0}};  var rows=t.querySelectorAll('tr');  for(var i=1;i<rows.length;i++){   var c=rows[i].children;   if(!c[fi]||!c[pi])continue;   var k=keyFor(c[fi].textContent);   if(!map[k])map[k]={v:0,n:0};   map[k].v+=num(c[pi].textContent);   map[k].n+=1;  }  var arr=[];  for(var kk in map)arr.push({k:kk,v:map[kk].v,n:map[kk].n});  arr.sort(function(a,b){return b.v-a.v;});  var box=document.getElementById('mcFreqTotals');  if(!box){   box=document.createElement('div');   box.id='mcFreqTotals';   box.style.cssText='margin:10px 0;background:#f1f5f9;border:1px solid #dbe3ee;border-radius:10px;padding:10px 12px';   t.parentNode.insertBefore(box,t.nextSibling);  }  var html='<div style="font-weight:900;color:#0a1f44;margin-bottom:4px">Total Profit Owed by Frequency</div>';  arr.forEach(function(x){   html+='<div style="display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid #e2e8f0"><span>'+esc(x.k)+' ('+x.n+')</span><b>'+fmt(x.v)+'</b></div>';  });  box.innerHTML=html;  var btn=document.getElementById('mcDashPrintBtn');  if(btn&&box.parentNode){   btn.textContent='Print (Official .docx)';   btn.style.marginTop='10px';   box.parentNode.insertBefore(btn,box.nextSibling);  } } setInterval(render,1500); render(); })(); </script> <script>
+(function(){
+"use strict";
+var LS_KEY='mc_receipts_v1',CNT_KEY='mc_receipt_counter_v1';
+var panelEl=null,current=null,created=false,els={};
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function escA(s){return esc(s).replace(/"/g,'&quot;');}
+function num(s){return parseFloat(String(s==null?'':s).replace(/[^0-9.\-]/g,''))||0;}
+function fmt(n){return 'UGX '+Math.round(n).toLocaleString('en-US');}
+function pad(n){return String(n).padStart(4,'0');}
+function uid(){return 'R'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function nowLocal(){var d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);}
+function fmtD(v){if(!v)return '';var d=new Date(v);return isNaN(d)?String(v):d.toLocaleDateString('en-GB');}
+function fmtDT(v){if(!v)return '';var d=new Date(v);if(isNaN(d))return String(v);return d.toLocaleDateString('en-GB')+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
+function loadReceipts(){try{return JSON.parse(localStorage.getItem(LS_KEY)||'[]');}catch(e){return[];}}
+function saveReceipts(a){try{localStorage.setItem(LS_KEY,JSON.stringify(a));}catch(e){}}
+function nextNo(){var c=parseInt(localStorage.getItem(CNT_KEY)||'0',10)||0;c=Math.max(c,loadReceipts().length)+1;try{localStorage.setItem(CNT_KEY,String(c));}catch(e){}return 'MC-REC-'+pad(c);}
+function blankRow(){return {from:'',item:'',qty:'',unit:'',total:0,dt:nowLocal()};}
+function freshDraft(){return {id:null,receiptNo:'',receiptDate:'',createdAt:'',h1:'',h2:'',h3:'',totalReceived:'',receivedBy:'',signature:'',rows:[blankRow()]};}
+var totManual=false;var rowLock=false; function calc(r){if(!r.totalManual)r.total=num(r.qty)*num(r.unit);else r.total=num(r.total);return r.total;} function sumRows(){var s=0;for(var i=0;i<current.rows.length;i++)s+=num(current.rows[i].total);return s;} function syncTotRecv(){if(!els.totRecv||totManual)return;var s=sumRows();els.totRecv.value=s?String(s):'';current.totalReceived=els.totRecv.value;}
+function isBlankRow(r){return !String(r.from||'').trim()&&!String(r.item||'').trim()&&!String(r.qty||'').trim()&&!String(r.unit||'').trim();}
+function words(n){
+ n=Math.floor(Math.abs(n));if(!n)return 'Zero';
+ function u(x){return ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'][x];}
+ function t(x){return ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'][x];}
+ function h(x){var s='',hu=Math.floor(x/100),rem=x%100;if(hu)s+=u(hu)+' Hundred'+(rem?' ':'');if(rem>=20)s+=t(Math.floor(rem/10))+(rem%10?' '+u(rem%10):'');else if(rem)s+=u(rem);return s;}
+ var out=[],scales=[[1000000000,'Billion'],[1000000,'Million'],[1000,'Thousand']];
+ for(var i=0;i<scales.length;i++){if(n>=scales[i][0]){out.push(h(Math.floor(n/scales[i][0]))+' '+scales[i][1]);n%=scales[i][0];}}
+ if(n>0)out.push(h(n));
+ return out.join(' ');
+}
+function visibleCols(rows){
+ var cols=[{k:'no',t:'No'}];
+ var defs=[['from','From'],['item','Item'],['qty','Qty'],['unit','Unit Price'],['total','Total Price'],['dt','Date/Time']];
+ defs.forEach(function(d){
+  var has=rows.some(function(r){if(d[0]==='total')return num(r.total)>0;return String(r[d[0]]||'').trim()!=='';});
+  if(has)cols.push({k:d[0],t:d[1]});
+ });
+ return cols;
+}
+function cellText(r,k,i){
+ if(k==='no')return String(i+1);
+ if(k==='total')return r.total?fmt(r.total):'';
+ if(k==='dt')return fmtDT(r.dt);
+ if(k==='unit'){var s=String(r.unit||'').trim();if(!s)return '';var n=parseFloat(s.replace(/[^0-9.\-]/g,''));return isNaN(n)?s:fmt(n);}
+ return String(r[k]||'');
+}
+var CSS=[
+'.mcr-inp{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box;background:#fff}',
+'.mcr-doc{font-family:Arial,Helvetica,sans-serif;color:#111827;background:#fff;max-width:794px;margin:12px auto;border:1px solid #e5e7eb}',
+'.mcr-head{background:#0a1f44;color:#fff;text-align:center;padding:22px 16px 16px}',
+'.mcr-comp{font-family:Georgia,"Times New Roman",serif;font-size:34px}',
+'.mcr-loc{color:#f5c542;font-family:Georgia,"Times New Roman",serif;font-size:16px;margin-top:2px}',
+'.mcr-cont{font-size:12px;color:#e5e7eb;margin-top:8px}',
+'.mcr-rule{height:3px;background:#c9a227}',
+'.mcr-title{text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:38px;letter-spacing:10px;color:#0a1f44;margin:18px 0 6px;font-weight:700}',
+'.mcr-meta{display:flex;justify-content:space-between;gap:16px;padding:6px 28px 12px;flex-wrap:wrap}',
+'.mcr-hlines{font-size:14px;line-height:1.7}',
+'.mcr-hlines .h1{font-weight:700;color:#0a1f44;font-size:16px}',
+'.mcr-mline{font-size:14px;text-align:right;line-height:2;white-space:nowrap}',
+'.mcr-no{border:1.5px solid #0a1f44;border-radius:6px;padding:1px 8px;font-weight:700;color:#0a1f44;background:#eef2f7}',
+'.mcr-tbl{width:calc(100% - 56px);margin:6px 28px;border-collapse:collapse;font-size:13px}',
+'.mcr-tbl th{background:#0a1f44;color:#fff;padding:9px 8px;text-align:left}',
+'.mcr-tbl td{padding:9px 8px;border-bottom:1px solid #e5e7eb;vertical-align:top}',
+'.mcr-tbl tr:nth-child(even) td{background:#f8fafc}',
+'.mcr-tot{text-align:right;padding:12px 28px 0;font-size:15px}',
+'.mcr-tot b{font-size:18px;color:#0a1f44}',
+'.mcr-words{text-align:right;font-style:italic;color:#475569;font-size:12px;padding:2px 28px 0}',
+'.mcr-sign{padding:20px 28px 4px;font-size:14px;line-height:2.4}',
+'.mcr-line{display:inline-block;min-width:240px;border-bottom:1.5px solid #334155}',
+'.mcr-thanks{text-align:center;color:#475569;font-style:italic;font-size:12px;padding:14px 20px 18px}',
+'.mcr-foot{background:#0a1f44;color:#fff;text-align:center;padding:10px;font-size:12px;letter-spacing:.4px}',
+'.mcr-foot b{color:#f5c542}'
+].join('\n');
+function receiptHTML(rec,issue){
+ var cols=visibleCols(rec.rows),hlines='';
+ [rec.h1,rec.h2,rec.h3].forEach(function(h,ix){if(h&&String(h).trim())hlines+='<div class="'+(ix===0?'h1':'')+'">'+esc(h)+'</div>';});
+ var head='<tr>'+cols.map(function(c){return '<th>'+esc(c.t)+'</th>';}).join('')+'</tr>';
+ var body=rec.rows.map(function(r,i){return '<tr>'+cols.map(function(c){return '<td>'+esc(cellText(r,c.k,i))+'</td>';}).join('')+'</tr>';}).join('');
+ var tr=String(rec.totalReceived||'').trim();
+ var totVal=tr?(isNaN(parseFloat(tr.replace(/[^0-9.\-]/g,'')))?esc(tr):fmt(num(tr))):'<span class="mcr-line"></span>';
+ var wordsHtml=(tr&&num(tr)>0)?'<div class="mcr-words">('+esc(words(num(tr)))+' Shillings Only)</div>':'';
+ var rb=(rec.receivedBy&&String(rec.receivedBy).trim())?esc(rec.receivedBy):'<span class="mcr-line"></span>';
+ var sg=(rec.signature&&String(rec.signature).trim())?esc(rec.signature):'<span class="mcr-line"></span>';
+ return '<div class="mcr-doc">'
+ +'<div class="mcr-head">'+(rec.h1&&String(rec.h1).trim()?'<div class="mcr-comp">'+esc(rec.h1)+'</div>':'<div class="mcr-comp">Mc Investments</div>')+(rec.h2&&String(rec.h2).trim()?'<div class="mcr-loc">'+esc(rec.h2)+'</div>':'<div class="mcr-loc">Wangobo Namwiwa Kaliro</div>')+(rec.h3&&String(rec.h3).trim()?'<div class="mcr-cont">'+esc(rec.h3)+'</div>':'<div class="mcr-cont">mceasorinvesments@gmail.com &nbsp;|&nbsp; Hotline: 0705313930 &nbsp;|&nbsp; WhatsApp: 0700916953</div>')+'</div>'
+ +'<div class="mcr-rule"></div><div class="mcr-title">RECEIPT</div>'
+ +'<div class="mcr-meta"><div class="mcr-hlines"></div><div><div class="mcr-mline">Receipt No: <span class="mcr-no">'+esc(rec.receiptNo)+'</span></div><div class="mcr-mline">Receipt Date: '+esc(fmtD(rec.receiptDate))+'</div><div class="mcr-mline">Issue Date: '+esc(fmtD(issue))+'</div></div></div>'
+ +'<table class="mcr-tbl">'+head+body+'</table>'
+ +'<div class="mcr-tot">Total Amount Received: <b>'+totVal+'</b></div>'+wordsHtml
+ +'<div class="mcr-sign">Received By: '+rb+'<br>Signature: '+sg+'</div>'
+ +'<div class="mcr-thanks">Thank you for your payment.<br>This receipt confirms that the amount stated above has been received in full.</div>'
+ +'<div class="mcr-foot">Generated by Mc Investments Sys &nbsp;|&nbsp; <b>M.CEASOR RECORDS</b></div>'
+ +'</div>';
+}
+function crc32(u8){
+ var table=crc32.t;
+ if(!table){table=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);table[n]=c>>>0;}crc32.t=table;}
+ var c=0xFFFFFFFF;for(var i=0;i<u8.length;i++)c=table[(c^u8[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;
+}
+function u16(v){var b=new Uint8Array(2);new DataView(b.buffer).setUint16(0,v,true);return b;}
+function u32(v){var b=new Uint8Array(4);new DataView(b.buffer).setUint32(0,v>>>0,true);return b;}
+function cat(parts){var len=0;parts.forEach(function(p){len+=p.length;});var out=new Uint8Array(len),o=0;parts.forEach(function(p){out.set(p,o);o+=p.length;});return out;}
+function E(s){return new TextEncoder().encode(s);}
+function makeZip(files){
+ var locals=[],centrals=[],offset=0;
+ files.forEach(function(f){
+  var name=E(f.name),data=f.data,crc=crc32(data);
+  var lh=cat([u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),name,data]);
+  locals.push(lh);
+  var ch=cat([u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset),name]);
+  centrals.push(ch);offset+=lh.length;
+ });
+ var cd=cat(centrals);
+ var end=cat([u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cd.length),u32(offset),u16(0)]);
+ return cat(locals.concat([cd,end]));
+}
+function downloadDocx(rec){
+ var issue=new Date(),cols=visibleCols(rec.rows);
+ function P(txt,o){
+  o=o||'';var pr='<w:rPr>';
+  if(o.indexOf('b')>=0)pr+='<w:b/>';
+  if(o.indexOf('i')>=0)pr+='<w:i/>';
+  var col=o.match(/c:([0-9A-F]{6})/),sz=o.match(/s:(\d+)/);
+  if(col)pr+='<w:color w:val="'+col[1]+'"/>';
+  if(sz)pr+='<w:sz w:val="'+sz[1]+'"/>';
+  pr+='</w:rPr>';
+  var ppr='';
+  if(o.indexOf('R')>=0)ppr='<w:pPr><w:jc w:val="right"/></w:pPr>';
+  else if(o.indexOf('C')>=0)ppr='<w:pPr><w:jc w:val="center"/></w:pPr>';
+  return '<w:p>'+ppr+'<w:r>'+pr+'<w:t xml:space="preserve">'+esc(txt)+'</w:t></w:r></w:p>';
+ }
+ var borders='<w:tblBorders><w:top w:val="single" w:sz="4" w:color="B0B7C3"/><w:left w:val="single" w:sz="4" w:color="B0B7C3"/><w:bottom w:val="single" w:sz="4" w:color="B0B7C3"/><w:right w:val="single" w:sz="4" w:color="B0B7C3"/><w:insideH w:val="single" w:sz="4" w:color="B0B7C3"/><w:insideV w:val="single" w:sz="4" w:color="B0B7C3"/></w:tblBorders>';
+ var nilb='<w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders>';
+ var xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ xml+='<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>';
+ xml+=(rec.h1&&String(rec.h1).trim())?P(rec.h1,'b C c:0A1F44 s:40'):P('Mc Investments','b C c:0A1F44 s:40');
+ xml+=(rec.h2&&String(rec.h2).trim())?P(rec.h2,'C c:8A6D00 s:22'):P('Wangobo Namwiwa Kaliro','C c:8A6D00 s:22');
+ xml+=(rec.h3&&String(rec.h3).trim())?P(rec.h3,'C c:595959 s:18'):P('mceasorinvesments@gmail.com | Hotline: 0705313930 | WhatsApp: 0700916953','C c:595959 s:18');
+ xml+=P('RECEIPT','b C c:0A1F44 s:44');
+ xml+='<w:tbl><w:tblPr>'+nilb+'</w:tblPr><w:tr><w:tc>';
+ ;
+ xml+='</w:tc><w:tc>';
+ xml+=P('Receipt No: '+rec.receiptNo,'b s:20');
+ xml+=P('Receipt Date: '+fmtD(rec.receiptDate),'s:20');
+ xml+=P('Issue Date: '+fmtD(issue),'s:20');
+ xml+='</w:tc></w:tr></w:tbl>';
+ xml+='<w:tbl><w:tblPr>'+borders+'</w:tblPr>';
+ xml+='<w:tr>'+cols.map(function(c){return '<w:tc><w:tcPr><w:shd w:fill="0A1F44"/></w:tcPr>'+P(c.t,'b c:FFFFFF s:20')+'</w:tc>';}).join('')+'</w:tr>';
+ rec.rows.forEach(function(r,i){
+  xml+='<w:tr>'+cols.map(function(c){
+   var sh=((i+1)%2===0)?'<w:tcPr><w:shd w:fill="F2F5F9"/></w:tcPr>':'';
+   return '<w:tc>'+sh+P(cellText(r,c.k,i),'s:20')+'</w:tc>';
+  }).join('')+'</w:tr>';
+ });
+ xml+='</w:tbl>';
+ var tr=String(rec.totalReceived||'').trim();
+ xml+=P('Total Amount Received: '+(tr?(isNaN(parseFloat(tr.replace(/[^0-9.\-]/g,'')))?tr:fmt(num(tr))):'____________________'),'b R c:0A1F44 s:22');
+ if(tr&&num(tr)>0)xml+=P('('+words(num(tr))+' Shillings Only)','i R c:595959 s:18');
+ xml+=P('Received By: '+((rec.receivedBy&&String(rec.receivedBy).trim())?rec.receivedBy:'____________________'),'s:20');
+ xml+=P('Signature: '+((rec.signature&&String(rec.signature).trim())?rec.signature:'____________________'),'s:20');
+ xml+=P('Thank you for your payment.','i C c:595959 s:18');
+ xml+=P('This receipt confirms that the amount stated above has been received in full.','i C c:595959 s:18');
+ xml+='<w:tbl><w:tblPr>'+nilb+'</w:tblPr><w:tr><w:tc><w:tcPr><w:shd w:fill="0A1F44"/></w:tcPr>'+P('Generated by Mc Investments Sys | M.CEASOR RECORDS','C c:FFFFFF s:18')+'</w:tc></w:tr></w:tbl>';
+ xml+='<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720"/></w:sectPr>';
+ xml+='</w:body></w:document>';
+ var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+ var rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+ var fn1='[Content_Types].xml';
+ var fn2='_rels'+'/.rels';
+ var fn3='word'+'/document.xml';
+ var d1=E(ct);
+ var d2=E(rels);
+ var d3=E(xml);
+ var files=[];
+ files.push({name:fn1,data:d1});
+ files.push({name:fn2,data:d2});
+ files.push({name:fn3,data:d3});
+ var blob=new Blob([makeZip(files)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Receipt_'+rec.receiptNo+'.docx';document.body.appendChild(a);a.click();a.remove();
+}
+function printPDF(rec){
+ var w=window.open('','_blank');
+ if(!w){alert('Popup blocked. Allow popups for this site, then tap Print again.');return;}
+ w.document.write('<html><head><title>Receipt '+esc(rec.receiptNo)+'</title><style>'+CSS+'@page{size:A4;margin:10mm}body{margin:0}.mcr-doc{border:none;margin:0;max-width:none}</style></head><body>'+receiptHTML(rec,new Date())+'</body></html>');
+ w.document.close();w.focus();setTimeout(function(){w.print();},400);
+}
+function saveLocalCurrent(){
+ if(!current||!current.id)return;
+ var a=loadReceipts(),ix=-1;
+ for(var i=0;i<a.length;i++)if(a[i].id===current.id)ix=i;
+ if(ix>=0)a[ix]=current;else a.push(current);
+ saveReceipts(a);
+}
+var sbTimer=null; function scheduleSave(){if(!created||!current||!current.id)return;clearTimeout(sbTimer);sbTimer=setTimeout(function(){try{saveSupabase(current);}catch(e){}try{renderSavedList();}catch(e){}try{renderRows();}catch(e){}},800);} function saveSupabase(rec){
+ try{
+  var payload={receipt_no:rec.receiptNo,receipt_date:rec.receiptDate,created_at:rec.createdAt,h1:rec.h1||'',h2:rec.h2||'',h3:rec.h3||'',rows:rec.rows,total_received:(rec.totalReceived&&String(rec.totalReceived).trim())?num(rec.totalReceived)||null:null,received_by:rec.receivedBy||null,signature:rec.signature||null};
+  if(window.supabase&&window.supabase.from){window.supabase.from('receipts').insert([payload]).then(function(){},function(){});return;}
+  var url='',key='';
+  if(typeof SUPABASE_URL!=='undefined')url=SUPABASE_URL;
+  if(typeof SUPA_URL!=='undefined'&&!url)url=SUPA_URL;
+  if(typeof SUPABASE_ANON_KEY!=='undefined')key=SUPABASE_ANON_KEY;
+  if(typeof SUPA_KEY!=='undefined'&&!key)key=SUPA_KEY;
+  if(!url||!key)return;
+  fetch(String(url).replace(/\/$/,'')+'/receipts?on_conflict=receipt_no',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(payload)}).catch(function(){});
+ }catch(e){}
+}
+function field(label,key,val,type,ph,ro,mode){
+ return '<label style="display:block;margin-top:8px"><span style="font-size:12px;font-weight:700;color:#334155">'+label+'</span>'
+ +'<input class="mcr-inp" data-f="'+key+'" type="'+type+'" value="'+escA(val)+'" placeholder="'+ph+'" '+(mode?'inputmode="'+mode+'"':'')+' '+(ro?'readonly':'')+' style="margin-top:4px"></label>';
+}
+function rowHTML(r,i){
+ return '<div class="mcr-row" data-i="'+i+'" style="border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin:8px 0;background:#fff">'
+ +'<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#0a1f44">Item '+(i+1)+'</b><button type="button" class="mcr-del" data-i="'+i+'" style="background:#fee2e2;color:#991b1b;border:none;border-radius:8px;padding:6px 10px;font-weight:700">Remove</button></div>'
+ +field('From','from',r.from,'text','e.g. Wangobo Namwiwa Kaliro')
+ +field('Item','item',r.item,'text','e.g. Maize Grain (Bags)')
+ +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
+ +field('Qty','qty',r.qty,'text','e.g. 20')
+ +field('Unit Price (UGX)','unit',r.unit,'text','e.g. 30000','','decimal')
+ +'</div>'
+ +field('Total Price (Auto, Editable)','total',r.total?fmt(r.total):'','text','Auto')
+ +field('Date/Time','dt',r.dt,'datetime-local','')
+ +'</div>';
+}
+function renderRows(){
+ if(!els.rows)return;
+ els.rows.innerHTML=current.rows.map(function(r,i){return rowHTML(r,i);}).join('');var cards=els.rows.querySelectorAll('.mcr-row');for(var ci=0;ci<cards.length;ci++){if(current.rows[ci]&&current.rows[ci].locked){var ins=cards[ci].querySelectorAll('input');for(var ii=0;ii<ins.length;ii++)ins[ii].readOnly=true;var db=cards[ci].querySelector('.mcr-del');if(db){db.disabled=true;db.style.opacity='0.45';}}}
+}
+function updatePreview(){
+ if(!els.preview)return;
+ if(!created){els.preview.innerHTML='';return;}
+ els.preview.innerHTML=receiptHTML(current,new Date());
+}
+function refreshMeta(){
+ if(els.recNo)els.recNo.textContent=created?('Receipt No: '+current.receiptNo):'Receipt No: Auto on Create';
+ if(els.recDate)els.recDate.textContent=created?('Receipt Date: '+fmtD(current.receiptDate)):'Receipt Date: Auto on Create';
+}
+function addRow(){
+ current.rows.push(blankRow());renderRows();
+ if(created){saveLocalCurrent();updatePreview();scheduleSave();}
+ var cards=els.rows.querySelectorAll('.mcr-row');
+ if(cards.length)cards[cards.length-1].scrollIntoView({behavior:'smooth',block:'center'});
+}
+function pageHeaderInputs(){
+ var out=[],inputs=document.querySelectorAll('input');
+ for(var i=0;i<inputs.length;i++){
+  var el=inputs[i];
+  if(panelEl&&panelEl.contains(el))continue;
+  var ph=el.placeholder||'';
+  if(ph.indexOf('e.g.')===0)out.push(el);
+ }
+ return out;
+}
+function syncFromPage(){
+ var src=pageHeaderInputs();
+ var mine=[els.h1,els.h2,els.h3];
+ for(var i=0;i<3;i++){
+  if(mine[i]&&!mine[i].value&&src[i]&&src[i].value)mine[i].value=src[i].value;
+ }
+}
+function findAnchor(){
+ var btns=document.querySelectorAll('button'),b=null,i;
+ for(i=0;i<btns.length;i++){
+  if(panelEl&&panelEl.contains(btns[i]))continue;
+  if(btns[i].textContent.trim()==='Create'){b=btns[i];break;}
+ }
+ if(!b)return null;
+ var box=b.parentElement;
+ for(var j=0;j<6&&box;j++){
+  if(box.querySelector&&box.querySelector('input[placeholder*="Wangobo"]')){
+   if(box.querySelectorAll('input').length<=6)return box;
+  }
+  box=box.parentElement;
+ }
+ return b.parentElement||b;
+}
+function clickOriginalCreate(){
+ var btns=document.querySelectorAll('button');
+ for(var i=0;i<btns.length;i++){
+  if(panelEl&&panelEl.contains(btns[i]))continue;
+  if(btns[i].textContent.trim()==='Create'){btns[i].click();return true;}
+ }
+ return false;
+}
+function isReceiptMode(){
+ var r=panelEl.querySelector('input[name="mcdoct"]:checked');
+ return r&&r.value==='receipt';
+}
+function createReceipt(){
+ syncFromPage();
+ current.h1=els.h1.value;current.h2=els.h2.value;current.h3=els.h3.value;
+ current.totalReceived=els.totRecv.value;current.receivedBy=els.recvBy.value;current.signature=els.sign.value;
+ var rows=current.rows.filter(function(r){return !isBlankRow(r);});
+ if(!rows.length){alert('Please fill at least one row: From, Item, Qty or Unit Price.');return;}
+ rows.forEach(calc);current.rows=rows;
+ if(!current.id){
+  current.id=uid();current.receiptNo=nextNo();current.receiptDate=new Date().toISOString();current.createdAt=current.receiptDate;
+ }
+ created=true;current.rows.forEach(function(r){r.locked=true;});renderRows();refreshMeta();updatePreview();
+ els.after.style.display='block';
+ saveLocalCurrent();saveSupabase(current);renderSavedList();
+ els.preview.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function findStored(id){var a=loadReceipts();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null;}
+function sumRowsOf(rec){var s=0;(rec.rows||[]).forEach(function(r){calc(r);s+=num(r.total);});return s;}
+function shareText(rec){
+ var lines=['Mc Investments - Receipt '+rec.receiptNo];
+ if(rec.h1)lines.push(rec.h1);
+ if(rec.h2)lines.push(rec.h2);
+ if(rec.h3)lines.push(rec.h3);
+ (rec.rows||[]).forEach(function(r,i){
+  calc(r);
+  var p=[];
+  if(r.from)p.push(String(r.from));
+  if(r.item)p.push(String(r.item));
+  if(r.qty)p.push('Qty: '+r.qty);
+  if(r.unit)p.push(fmt(num(r.unit)));
+  if(r.total)p.push(fmt(r.total));
+  lines.push((i+1)+'. '+p.join(' - '));
+ });
+ var tot=rec.totalReceived&&String(rec.totalReceived).trim()?fmt(num(rec.totalReceived)):fmt(sumRowsOf(rec));
+ lines.push('Total Amount Received: '+tot);
+ if(rec.receivedBy)lines.push('Received By: '+rec.receivedBy);
+ lines.push('Generated by Mc Investments Sys | M.CEASOR RECORDS');
+ return lines.join('\n');
+}
+function shareReceipt(rec){
+ var txt=shareText(rec);
+ if(navigator.share){navigator.share({title:'Receipt '+rec.receiptNo,text:txt}).catch(function(){});}
+ else{window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');}
+}
+function openReceipt(id){
+ var rec=findStored(id);if(!rec)return;
+ current=JSON.parse(JSON.stringify(rec));created=true;current.rows.forEach(function(r){r.locked=true;});
+ current.rows.forEach(calc);
+ var sr=sumRowsOf(current);
+ totManual=!!(current.totalReceived&&String(current.totalReceived).trim()&&num(current.totalReceived)!==sr);
+ if(els.totRecv)els.totRecv.value=current.totalReceived||'';
+ if(els.recvBy)els.recvBy.value=current.receivedBy||'';
+ if(els.sign)els.sign.value=current.signature||'';
+ var rr=panelEl?panelEl.querySelector('input[name="mcdoct"][value="receipt"]'):null;
+ if(rr){rr.checked=true;if(els.fields)els.fields.style.display='block';}
+ renderRows();updatePreview();
+ if(els.after)els.after.style.display='block';
+ tryInject();
+ if(els.fields)els.fields.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function renderSavedList(){
+ try{
+  var box=document.getElementById('mcSavedList');
+  if(!box){
+   box=document.createElement('div');box.id='mcSavedList';
+   box.style.cssText='margin:14px 0 0;background:#fff;border:1.5px solid #0a1f44;border-radius:12px;padding:12px';
+   if(panelEl)panelEl.appendChild(box);else return;
+  }
+  var a=loadReceipts().slice().sort(function(x,y){return String(y.createdAt||'').localeCompare(String(x.createdAt||''));});
+  var h='<b style="color:#0a1f44;font-size:16px">Saved Receipts</b>';
+  if(!a.length)h+='<div style="color:#64748b;margin-top:6px">No saved receipts yet. Create a receipt and it will appear here.</div>';
+  a.forEach(function(rec){
+   var tot=rec.totalReceived&&String(rec.totalReceived).trim()?fmt(num(rec.totalReceived)):fmt(sumRowsOf(rec));
+   h+='<div style="border-top:1px solid #e2e8f0;padding:10px 0">'
+   +'<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b>'+esc(rec.receiptNo)+'</b><span style="color:#64748b">'+esc(fmtD(rec.receiptDate))+'</span></div>'
+   +'<div style="color:#334155;font-size:13px;margin:3px 0">'+esc(rec.h1||'')+(rec.h2?' - '+esc(rec.h2):'')+'</div>'
+   +'<div style="font-weight:800;color:#0a1f44">'+tot+'</div>'
+   +'<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">'
+   +'<button type="button" data-mcopen="'+escA(rec.id)+'" style="flex:1;background:#0a1f44;color:#fff;border:none;border-radius:10px;padding:11px;font-weight:900">Open / Add Row</button>'
+   +'<select data-mcfmt style="padding:11px;border:1.5px solid #0a1f44;border-radius:10px;font-weight:800;color:#0a1f44"><option value="pdf">PDF</option><option value="docx">DOCX</option><option value="share">Share</option></select>'
+   +'<button type="button" data-mcprint="'+escA(rec.id)+'" style="flex:1;background:#c9a227;color:#0a1f44;border:none;border-radius:10px;padding:11px;font-weight:900">Print</button>'
+   +'</div></div>';
+  });
+  box.innerHTML=h;
+ }catch(e){}
+}
+function fetchReceiptsFromSupabase(){
+ try{
+  var url='',key='';
+  if(typeof SUPABASE_URL!=='undefined')url=SUPABASE_URL;
+  if(typeof SUPA_URL!=='undefined'&&!url)url=SUPA_URL;
+  if(typeof SUPABASE_ANON_KEY!=='undefined')key=SUPABASE_ANON_KEY;
+  if(typeof SUPA_KEY!=='undefined'&&!key)key=SUPA_KEY;
+  if(!url||!key)return;
+  fetch(String(url).replace(/\/$/,'')+'/receipts?select=*&order=created_at.desc&limit=100',{headers:{apikey:key,Authorization:'Bearer '+key}}).then(function(r){return r.ok?r.json():[];}).then(function(rows){
+   if(!rows||!rows.length)return;
+   var a=loadReceipts();
+   rows.forEach(function(x){
+    var no=x.receipt_no;if(!no)return;
+    var rec=null;for(var i=0;i<a.length;i++)if(a[i].receiptNo===no)rec=a[i];
+    var mapped={id:rec?rec.id:uid(),receiptNo:no,receiptDate:x.receipt_date||x.created_at||'',createdAt:x.created_at||x.receipt_date||'',h1:x.h1||'',h2:x.h2||'',h3:x.h3||'',rows:x.rows||[],totalReceived:(x.total_received==null?'':String(x.total_received)),receivedBy:x.received_by||'',signature:x.signature||''};
+    if(rec){a[a.indexOf(rec)]=mapped;}else a.push(mapped);
+   });
+   saveReceipts(a);renderSavedList();
+  }).catch(function(){});
+ }catch(e){}
+}
+document.addEventListener('click',function(e){
+ try{
+  var ob=e.target.closest?e.target.closest('[data-mcopen]'):null;
+  if(ob){openReceipt(ob.getAttribute('data-mcopen'));return;}
+  var pb=e.target.closest?e.target.closest('[data-mcprint]'):null;
+  if(pb){
+   var rec=findStored(pb.getAttribute('data-mcprint'));if(!rec)return;
+   rec.rows.forEach(calc);
+   var sel=pb.parentNode?pb.parentNode.querySelector('select[data-mcfmt]'):null;
+   var v=sel?sel.value:'pdf';
+   if(v==='docx')downloadDocx(rec);
+   else if(v==='share')shareReceipt(rec);
+   else printPDF(rec);
+  }
+ }catch(err){}
+});
+function newReceipt(){
+ current=freshDraft();created=false;totManual=false;rowLock=false;
+ els.h1.value='';els.h2.value='';els.h3.value='';els.totRecv.value='';els.recvBy.value='';els.sign.value='';
+ els.after.style.display='none';renderRows();refreshMeta();updatePreview();syncFromPage();
+ current.h1=els.h1.value;current.h2=els.h2.value;current.h3=els.h3.value;
+}
+function buildPanel(){
+ panelEl=document.createElement('div');
+ panelEl.id='mcReceiptPanel';
+ panelEl.style.cssText='margin:14px 0;background:#fff;border:2px solid #0a1f44;border-radius:14px;padding:14px';
+ panelEl.innerHTML=''
+ +'<div style="font-weight:900;color:#0a1f44;font-size:17px;margin-bottom:8px">Create Document <span style="font-size:11px;background:#0a1f44;color:#f5c542;border-radius:20px;padding:3px 8px;vertical-align:middle">RECEIPT BUILDER v3</span></div>'
+ +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
+ +'<label style="flex:1;min-width:140px;border:1.5px solid #cbd5e1;border-radius:10px;padding:12px;text-align:center;font-weight:800;color:#0a1f44"><input type="radio" name="mcdoct" value="other" checked> Other Document</label>'
+ +'<label style="flex:1;min-width:140px;border:1.5px solid #c9a227;border-radius:10px;padding:12px;text-align:center;font-weight:800;color:#0a1f44;background:#fffbeb"><input type="radio" name="mcdoct" value="receipt"> Receipt</label>'
+ +'</div>'
+ +'<div id="mcRecFields" style="display:none;margin-top:10px">'
+ +'<label style="display:block;margin-top:8px"><span style="font-size:12px;font-weight:700;color:#334155">HEADER (H1) — manual</span><input id="mcH1" class="mcr-inp" type="text" placeholder="e.g. MAIZE SEASON 2026" style="margin-top:4px"></label>'
+ +'<label style="display:block;margin-top:8px"><span style="font-size:12px;font-weight:700;color:#334155">HEADER (H2) — manual</span><input id="mcH2" class="mcr-inp" type="text" placeholder="e.g. Wangobo Farm - Plot A" style="margin-top:4px"></label>'
+ +'<label style="display:block;margin-top:8px"><span style="font-size:12px;font-weight:700;color:#334155">HEADER (H3) — manual</span><input id="mcH3" class="mcr-inp" type="text" placeholder="e.g. Season: Jan - Apr 2026" style="margin-top:4px"></label>'
+ +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:700;color:#0a1f44"><span id="mcRecNoShow" style="background:#eef2f7;border-radius:8px;padding:8px 10px">Receipt No: Auto on Create</span><span id="mcRecDateShow" style="background:#eef2f7;border-radius:8px;padding:8px 10px">Receipt Date: Auto on Create</span></div>'
+ +'<div id="mcRows"></div>'
+ +'<button type="button" id="mcAddRowBtn" style="width:100%;margin-top:8px;background:#eef2f7;color:#0a1f44;border:1.5px dashed #0a1f44;border-radius:10px;padding:12px;font-weight:900">+ Add Row</button>'
+ +'<label style="display:block;margin-top:10px"><span style="font-size:12px;font-weight:700;color:#334155">TOTAL AMOUNT RECEIVED</span><input id="mcTotRecv" class="mcr-inp" type="text" inputmode="decimal" placeholder="e.g. 850000" style="margin-top:4px"></label>'
+ +'<label style="display:block;margin-top:8px"><span style="font-size:12px;font-weight:700;color:#334155">RECEIVED BY</span><input id="mcRecvBy" class="mcr-inp" type="text" placeholder="Name of receiver" style="margin-top:4px"></label>'
+ +'<label style="display:block;margin-top:8px"><span style="font-size:12px;font-weight:700;color:#334155">SIGNATURE</span><input id="mcSign" class="mcr-inp" type="text" placeholder="Signature / name" style="margin-top:4px"></label>'
+ +'</div>'
+ +'<button type="button" id="mcCreateBtn" style="width:100%;margin-top:14px;background:#c9a227;color:#0a1f44;border:none;border-radius:12px;padding:15px;font-size:17px;font-weight:900">Create Document</button>'
+ +'<div id="mcAfter" style="display:none;margin-top:12px;border-top:1.5px solid #e2e8f0;padding-top:12px">'
+ +'<button type="button" id="mcAddRowAfter" style="width:100%;background:#0a1f44;color:#fff;border:none;border-radius:12px;padding:14px;font-size:16px;font-weight:900">+ Add Row</button>'
+ +'<div style="display:flex;gap:8px;margin-top:10px">'
+ +'<select id="mcPrintFmt" style="flex:1;padding:13px;border:1.5px solid #0a1f44;border-radius:12px;font-weight:800;color:#0a1f44;background:#fff"><option value="pdf">PDF</option><option value="docx">DOCX</option></select>'
+ +'<button type="button" id="mcPrintBtn" style="flex:2;background:#c9a227;color:#0a1f44;border:none;border-radius:12px;padding:14px;font-size:16px;font-weight:900">Print</button>'
+ +'</div>'
+ +'<button type="button" id="mcNewBtn" style="width:100%;margin-top:10px;background:#fff;color:#0a1f44;border:1.5px solid #0a1f44;border-radius:12px;padding:13px;font-weight:900">New Receipt</button>'
+ +'</div>'
+ +'<div id="mcPreview"></div>';
+ els.rows=panelEl.querySelector('#mcRows');
+ els.h1=panelEl.querySelector('#mcH1');els.h2=panelEl.querySelector('#mcH2');els.h3=panelEl.querySelector('#mcH3');
+ els.totRecv=panelEl.querySelector('#mcTotRecv');els.recvBy=panelEl.querySelector('#mcRecvBy');els.sign=panelEl.querySelector('#mcSign');
+ els.recNo=panelEl.querySelector('#mcRecNoShow');els.recDate=panelEl.querySelector('#mcRecDateShow');
+ els.after=panelEl.querySelector('#mcAfter');els.preview=panelEl.querySelector('#mcPreview');
+ els.createBtn=panelEl.querySelector('#mcCreateBtn');els.fields=panelEl.querySelector('#mcRecFields');
+ panelEl.addEventListener('change',function(){
+  var rec=isReceiptMode();
+  els.fields.style.display=rec?'block':'none';
+  els.createBtn.textContent=rec?'Create Receipt':'Create Document';
+ });
+ panelEl.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.classList&&t.classList.contains('mcr-inp')){
+   var card=t.closest?t.closest('.mcr-row'):null;
+   if(card){
+    var idx=parseInt(card.getAttribute('data-i'),10),f=t.getAttribute('data-f');
+    if(current.rows[idx]){
+     current.rows[idx][f]=t.value;
+     if(f==='total'){current.rows[idx].total=num(t.value);current.rows[idx].totalManual=true;}if((f==='qty'||f==='unit')&&!current.rows[idx].totalManual){calc(current.rows[idx]);var tot=card.querySelector('[data-f="total"]');if(tot)tot.value=current.rows[idx].total?fmt(current.rows[idx].total):'';}if(f==='qty'||f==='unit'||f==='total')syncTotRecv();
+    }
+   }
+  }
+  if(t.id==='mcH1')current.h1=t.value;
+  if(t.id==='mcH2')current.h2=t.value;
+  if(t.id==='mcH3')current.h3=t.value;
+  if(t.id==='mcTotRecv'){{current.totalReceived=t.value;totManual=true;}totManual=true;}
+  if(t.id==='mcRecvBy')current.receivedBy=t.value;
+  if(t.id==='mcSign')current.signature=t.value;
+  if(created){saveLocalCurrent();updatePreview();scheduleSave();}
+ });
+ panelEl.addEventListener('click',function(e){
+  var del=e.target.closest?e.target.closest('.mcr-del'):null;
+  if(del){
+   var ix=parseInt(del.getAttribute('data-i'),10);
+   current.rows.splice(ix,1);
+   if(!current.rows.length)current.rows.push(blankRow());syncTotRecv();syncTotRecv();syncTotRecv();
+   renderRows();
+   if(created){saveLocalCurrent();updatePreview();scheduleSave();}
+  }
+ });
+ panelEl.querySelector('#mcAddRowBtn').addEventListener('click',addRow);
+ panelEl.querySelector('#mcAddRowAfter').addEventListener('click',addRow);
+ els.createBtn.addEventListener('click',function(){
+  if(isReceiptMode())createReceipt();
+  else if(!clickOriginalCreate())alert('Other Document: use the existing Create button in the form above.');
+ });
+ panelEl.querySelector('#mcPrintBtn').addEventListener('click',function(){
+  if(!created)return;
+  var v=panelEl.querySelector('#mcPrintFmt').value;
+  if(v==='docx')downloadDocx(current);else printPDF(current);
+ });
+ panelEl.querySelector('#mcNewBtn').addEventListener('click',newReceipt);
+}
+function tryInject(){
+ try{
+  var olds=document.querySelectorAll('#mcReceiptPanel');
+  for(var i=0;i<olds.length;i++){if(olds[i]!==panelEl)olds[i].remove();}
+  if(panelEl&&document.contains(panelEl))return;
+  var anchor=findAnchor();
+  if(anchor&&anchor.getClientRects().length===0)anchor=null;if(!anchor){var btns2=document.querySelectorAll('button'),cb=null;for(var q=0;q<btns2.length;q++){if(btns2[q].textContent.indexOf('Create New Record')>=0){cb=btns2[q];break;}}if(cb)anchor=cb.parentElement||cb;}if(!anchor||!anchor.parentNode)return;
+  anchor.parentNode.insertBefore(panelEl,anchor.nextSibling);
+  syncFromPage();
+ }catch(e){}
+}
+try{
+ var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
+}catch(e){}
+current=freshDraft();
+buildPanel();
+renderRows();refreshMeta();
+tryInject();
+try{renderSavedList();}catch(e){}fetchReceiptsFromSupabase();setInterval(tryInject,1200);setInterval(fetchReceiptsFromSupabase,60000);
+})();
+</script>
+</body></html>  
