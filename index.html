@@ -954,4 +954,34 @@ tryInject();
 try{renderSavedList();}catch(e){}fetchReceiptsFromSupabase();setInterval(tryInject,1200);setInterval(fetchReceiptsFromSupabase,1800000);
 })();
 </script>
+  <script>
+// MC SECURE LOGIN STEP 2
+async function doLogin(){
+  var id = gv('loginId'), pw = gv('loginPass');
+  var err = document.getElementById('lockErr');
+  if(!id || !pw){ if(err) err.textContent = 'Enter ID and Password'; return; }
+  if(err) err.textContent = 'Checking...';
+  try{
+    var r = await fetch(SUPA_URL + 'rpc/mc_login', {
+      method: 'POST',
+      headers: {'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json'},
+      body: JSON.stringify({p_id: id, p_pw: pw})
+    });
+    if(!r.ok) throw new Error(await r.text());
+    var j = await r.json();
+    if(!j || !j.length){ if(err) err.textContent = 'ID not found or wrong password'; return; }
+    var u = j[0];
+    LOGGED_USER = {user_id: u.user_id, name: u.name || u.user_id, title: u.title || '', source: u.source || ''};
+    localStorage.setItem('mc_locked', '0');
+    localStorage.setItem('mc_user_id', u.user_id);
+    localStorage.setItem('mc_user_name', u.name || '');
+    localStorage.setItem('mc_user_title', u.title || '');
+    localStorage.setItem('mc_user_source', u.source || '');
+    document.getElementById('lockScreen').style.display = 'none';
+    alert('Welcome, ' + (u.name || u.user_id));
+  }catch(e){
+    if(err) err.textContent = 'Login error: ' + e.message;
+  }
+}
+</script>
 </body></html>  
