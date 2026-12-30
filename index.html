@@ -1068,4 +1068,125 @@ async function saveAgent(){
   }catch(e){alert('Save Agent error: '+e.message)}
 }
 </script>
+  <script>
+// === SECURE DETAIL FETCH (v2) ===
+async function doLogin(){
+  var id = gv('loginId'), pw = gv('loginPass');
+  var err = document.getElementById('lockErr');
+  if(!id || !pw){ if(err) err.textContent = 'Enter ID and Password'; return; }
+  if(err) err.textContent = 'Checking...';
+  try{
+    var r = await fetch(SUPA_URL + 'rpc/mc_login', {
+      method: 'POST',
+      headers: {'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json'},
+      body: JSON.stringify({p_id: id, p_pw: pw})
+    });
+    if(!r.ok) throw new Error(await r.text());
+    var j = await r.json();
+    if(!j || !j.length){ if(err) err.textContent = 'ID not found or wrong password'; return; }
+    var u = j[0];
+    LOGGED_USER = {user_id: u.user_id, name: u.name || u.user_id, title: u.title || '', source: u.source || ''};
+    localStorage.setItem('mc_locked', '0');
+    localStorage.setItem('mc_user_id', u.user_id);
+    localStorage.setItem('mc_user_name', u.name || '');
+    localStorage.setItem('mc_user_title', u.title || '');
+    localStorage.setItem('mc_user_source', u.source || '');
+    sessionStorage.setItem('mc_uid', u.user_id);
+    sessionStorage.setItem('mc_pin', pw);
+    document.getElementById('lockScreen').style.display = 'none';
+    alert('Welcome, ' + (u.name || u.user_id));
+  }catch(e){
+    if(err) err.textContent = 'Login error: ' + e.message;
+  }
+}
+
+async function mcDetail(fn, code){
+  var uid = sessionStorage.getItem('mc_uid') || localStorage.getItem('mc_user_id') || '';
+  var pin = sessionStorage.getItem('mc_pin') || '';
+  if(!uid || !pin || !code) return null;
+  try{
+    var r = await fetch(SUPA_URL + 'rpc/' + fn, {
+      method: 'POST',
+      headers: {'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json'},
+      body: JSON.stringify({p_code: code, p_uid: uid, p_pin: pin})
+    });
+    if(!r.ok) return null;
+    return await r.json();
+  }catch(e){ return null; }
+}
+
+async function loadOfficials(){
+  try{
+    var r = await fetch(SUPA_URL + 'officials_light?select=*&order=id.asc', {headers: H()});
+    if(!r.ok) throw new Error(await r.text());
+    var d = await r.json();
+    offAll = d.map(function(x){
+      return {id: x.off_id, title: x.title || '', name: x.name, nin: '', contact: '', age: x.age || '', location: x.location || '', gps: '', img: '', password: '', date: x.reg_date || ''};
+    });
+    for(var i = 0; i < offAll.length; i++){
+      var det = await mcDetail('mc_detail_official', offAll[i].id);
+      if(det){
+        offAll[i].nin = det.nin || '';
+        offAll[i].contact = det.contact || '';
+        offAll[i].gps = det.gps || '';
+        offAll[i].img = det.img || '';
+        if(det.age) offAll[i].age = det.age;
+        if(det.location) offAll[i].location = det.location;
+        if(det.title) offAll[i].title = det.title;
+        if(det.name) offAll[i].name = det.name;
+      }
+    }
+  }catch(e){ console.error(e); offAll = []; }
+}
+
+async function loadFO(){
+  try{
+    var r = await fetch(SUPA_URL + 'front_officials_light?select=*&order=id.asc', {headers: H()});
+    if(!r.ok) throw new Error(await r.text());
+    var d = await r.json();
+    foAll = d.map(function(x){
+      return {id: x.fo_id, name: x.name, nin: '', contact: '', age: x.age || '', location: x.location || '', date: x.reg_date || '', img: ''};
+    });
+    for(var i = 0; i < foAll.length; i++){
+      var det = await mcDetail('mc_detail_front', foAll[i].id);
+      if(det){
+        foAll[i].nin = det.nin || '';
+        foAll[i].contact = det.contact || '';
+        foAll[i].img = det.img || '';
+        if(det.age) foAll[i].age = det.age;
+        if(det.location) foAll[i].location = det.location;
+        if(det.name) foAll[i].name = det.name;
+      }
+    }
+  }catch(e){ console.error(e); foAll = []; }
+}
+
+async function loadAgents(){
+  try{
+    var r = await fetch(SUPA_URL + 'agents_light?select=*&order=id.asc', {headers: H()});
+    if(!r.ok) throw new Error(await r.text());
+    var d = await r.json();
+    agentAll = d.map(function(x){
+      return {id: x.agent_id, name: x.name, nin: '', contact: '', age: x.age || '', location: x.location || '', gps: '', kin_name: '', kin_nin: '', kin_contact: '', commission: x.commission || '', date: x.reg_date || '', img: '', kin_img: '', stock_in: x.stock_in || '[]', stock_sold: x.stock_sold || '[]'};
+    });
+    for(var i = 0; i < agentAll.length; i++){
+      var det = await mcDetail('mc_detail_agent', agentAll[i].id);
+      if(det){
+        agentAll[i].nin = det.nin || '';
+        agentAll[i].contact = det.contact || '';
+        agentAll[i].gps = det.gps || '';
+        agentAll[i].kin_name = det.kin_name || '';
+        agentAll[i].kin_nin = det.kin_nin || '';
+        agentAll[i].kin_contact = det.kin_contact || '';
+        agentAll[i].img = det.img || '';
+        agentAll[i].kin_img = det.kin_img || '';
+        if(det.age) agentAll[i].age = det.age;
+        if(det.location) agentAll[i].location = det.location;
+        if(det.commission) agentAll[i].commission = det.commission;
+        if(det.name) agentAll[i].name = det.name;
+      }
+    }
+  }catch(e){ console.error(e); agentAll = []; }
+}
+</script>
 </body></html>  
