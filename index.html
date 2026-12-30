@@ -1011,4 +1011,9 @@ async function loadAgents(){
   }catch(e){console.error(e);agentAll=[];}
 }
 </script>
+  <script>
+// Save without returning the row (password column is locked)
+function H(){return{'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY,'Content-Type':'application/json','Prefer':'return=minimal'}}
+async function sIns(t,r){var x=await fetch(SUPA_URL+t,{method:'POST',headers:H(),body:JSON.stringify(r)});if(!x.ok)throw new Error(await x.text());return r}
+</script>
 </body></html>  
