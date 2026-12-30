@@ -1043,4 +1043,29 @@ async function loadAgents(){
   }catch(e){console.error(e);agentAll=[];}
 }
 </script>
+  <script>
+// Fixed agent save (password message)
+async function saveAgent(){
+  var name=gv('agName'),nin=gv('agNin'),ct=gv('agContact'),comm=gv('agCommission'),kn=gv('agKinName');
+  if(!name||!nin||!ct||!comm||!kn){alert('Fill Name, NIN, Contact, Commission, Kin Name');return}
+  try{
+    var img=await getCompressedFile('agImage');
+    var kimg=await getCompressedFile('agKinImage');
+    var p={};
+    p.agent_id=gv('agId');p.name=name;p.nin=nin;p.contact=ct;
+    p.age=gv('agAge');p.location=gv('agLocation');p.gps=gv('agGps');
+    p.kin_name=kn;p.kin_nin=gv('agKinNin');p.kin_contact=gv('agKinContact');
+    p.commission=comm;p.reg_date=gv('agDate');p.img=img;p.kin_img=kimg;
+    p.stock_in='[]';p.stock_sold='[]';
+    window._agPass=genOffPass();
+    p.password=window._agPass;
+    await sIns('agents',p);
+    alert('Agent Saved: '+name);
+    var msg='Hello '+name+', Welcome to Mc Investments. Your application has been successfully approved. Title: Agent. Your ID is '+gv('agId')+' and your Password is '+window._agPass+'. Please keep your login details safe and do not share them with anyone. Mc Investments, Wangobo Namwiwa Kaliro. Hotline: 07053103930';
+    await sendSMS(norm(ct),msg);
+    alert('ID: '+gv('agId')+' | Password: '+window._agPass);
+    closeAddAgent();openAgents();
+  }catch(e){alert('Save Agent error: '+e.message)}
+}
+</script>
 </body></html>  
