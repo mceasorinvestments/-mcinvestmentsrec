@@ -1189,4 +1189,12 @@ async function loadAgents(){
   }catch(e){ console.error(e); agentAll = []; }
 }
 </script>
+<script>
+setInterval(function(){var p=document.getElementById('loginPass');var i=document.getElementById('loginId');var s=document.getElementById('lockScreen');if(p&&i&&s&&p.value&&i.value&&s.style.display!=='none'){sessionStorage.setItem('mc_pin',p.value);sessionStorage.setItem('mc_uid',i.value)}},800);
+async function mcDetail2(fn,code){var u=sessionStorage.getItem('mc_uid')||'',p=sessionStorage.getItem('mc_pin')||'';if(!u||!p)return null;try{var r=await fetch(SUPA_URL+'rpc/'+fn,{method:'POST',headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:code,p_uid:u,p_pin:p})});if(!r.ok)return null;return await r.json()}catch(e){return null}}
+var _lO=loadOfficials,_lF=loadFO,_lA=loadAgents;
+loadOfficials=async function(){await _lO();for(var i=0;i<offAll.length;i++){var d=await mcDetail2('mc_detail_official',offAll[i].id);if(d){offAll[i].nin=d.nin||'';offAll[i].contact=d.contact||'';offAll[i].gps=d.gps||'';offAll[i].img=d.img||'';if(d.age)offAll[i].age=d.age;if(d.location)offAll[i].location=d.location;if(d.title)offAll[i].title=d.title}}};
+loadFO=async function(){await _lF();for(var i=0;i<foAll.length;i++){var d=await mcDetail2('mc_detail_front',foAll[i].id);if(d){foAll[i].nin=d.nin||'';foAll[i].contact=d.contact||'';foAll[i].img=d.img||'';if(d.age)foAll[i].age=d.age;if(d.location)foAll[i].location=d.location}}};
+loadAgents=async function(){await _lA();for(var i=0;i<agentAll.length;i++){var d=await mcDetail2('mc_detail_agent',agentAll[i].id);if(d){agentAll[i].nin=d.nin||'';agentAll[i].contact=d.contact||'';agentAll[i].gps=d.gps||'';agentAll[i].kin_name=d.kin_name||'';agentAll[i].kin_nin=d.kin_nin||'';agentAll[i].kin_contact=d.kin_contact||'';agentAll[i].img=d.img||'';agentAll[i].kin_img=d.kin_img||'';if(d.age)agentAll[i].age=d.age;if(d.location)agentAll[i].location=d.location;if(d.commission)agentAll[i].commission=d.commission}}};
+</script>
 </body></html>  
