@@ -1016,4 +1016,31 @@ async function loadAgents(){
 function H(){return{'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY,'Content-Type':'application/json','Prefer':'return=minimal'}}
 async function sIns(t,r){var x=await fetch(SUPA_URL+t,{method:'POST',headers:H(),body:JSON.stringify(r)});if(!x.ok)throw new Error(await x.text());return r}
 </script>
+  <script>
+// Correct ID mapping for light views
+async function loadOfficials(){
+  try{
+    let r=await fetch(SUPA_URL+'officials_light?select=*&order=id.asc',{headers:H()});
+    if(!r.ok) throw new Error(await r.text());
+    let d=await r.json();
+    offAll=d.map(x=>({id:x.off_id,title:x.title||'',name:x.name,nin:x.nin,contact:x.contact,age:x.age||'',location:x.location||'',gps:x.gps||'',img:x.img||'',password:'',date:x.reg_date||''}));
+  }catch(e){console.error(e);offAll=[];}
+}
+async function loadFO(){
+  try{
+    let r=await fetch(SUPA_URL+'front_officials_light?select=*&order=id.asc',{headers:H()});
+    if(!r.ok) throw new Error(await r.text());
+    let d=await r.json();
+    foAll=d.map(x=>({id:x.fo_id,name:x.name,nin:x.nin,contact:x.contact,age:x.age||'',location:x.location||'',date:x.reg_date||'',img:x.img||''}));
+  }catch(e){console.error(e);foAll=[];}
+}
+async function loadAgents(){
+  try{
+    let r=await fetch(SUPA_URL+'agents_light?select=*&order=id.asc',{headers:H()});
+    if(!r.ok) throw new Error(await r.text());
+    let d=await r.json();
+    agentAll=d.map(x=>({id:x.agent_id,name:x.name,nin:x.nin,contact:x.contact,age:x.age||'',location:x.location||'',gps:x.gps||'',kin_name:x.kin_name||'',kin_nin:x.kin_nin||'',kin_contact:x.kin_contact||'',commission:x.commission||'',date:x.reg_date||'',img:x.img||'',kin_img:x.kin_img||'',stock_in:x.stock_in||'[]',stock_sold:x.stock_sold||'[]'}));
+  }catch(e){console.error(e);agentAll=[];}
+}
+</script>
 </body></html>  
