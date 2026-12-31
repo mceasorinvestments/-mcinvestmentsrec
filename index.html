@@ -1219,5 +1219,78 @@ async function mcFindRow(appId){
   }
   return null;
 }
+    
+</script>
+  <script>
+// FIX EDIT: load full record first, keep all unchanged fields and photos
+async function mcFullPending(appId){
+  try{
+    var r = await fetch(SUPA_URL + 'pending_apps?app_id=eq.' + encodeURIComponent(appId) + '&select=data', {headers: H()});
+    if(!r.ok) return null;
+    var rows = await r.json();
+    if(!rows.length) return null;
+    var d = rows[0].data;
+    if(typeof d === 'string'){ try{ d = JSON.parse(d); }catch(e){ return null; } }
+    return d;
+  }catch(e){ return null; }
+}
+
+var mcOldOpenApprove = window.openApprove;
+async function openApprove(idx){
+  try{
+    var it = (typeof PA !== 'undefined' && PA[idx]) ? PA[idx] : null;
+    var aid = it ? (it.app_id || (it.data && it.data.app_id)) : (curA ? curA.app_id : null);
+    if(aid){
+      var full = await mcFullPending(aid);
+      if(full && full.photos){
+        if(it){
+          it.photos = full.photos;
+          if(it.data && typeof it.data === 'object') it.data.photos = full.photos;
+        }
+      }
+    }
+  }catch(e){}
+  return mcOldOpenApprove.apply(this, arguments);
+}
+
+async function saveEdit(){
+  var d = curA;
+  if(!d) return;
+  var full = await mcFullPending(d.app_id);
+  var base = full ? full : d;
+  var out = Object.assign({}, base);
+  if(typeof EDIT_KEYS !== 'undefined' && Array.isArray(EDIT_KEYS)){
+    EDIT_KEYS.forEach(function(k){
+      var el = document.getElementById('edit_' + k);
+      if(el){ var v = el.value.trim(); if(v !== '') out[k] = v; }
+    });
+  }
+  out.photos = Object.assign({}, base.photos || {});
+  var slots = [];
+  try{ slots = editSlots(out); }catch(e){}
+  if(!slots || !slots.length) slots = Object.keys(out.photos);
+  for(var i = 0; i < slots.length; i++){
+    var s = slots[i];
+    try{
+      var v = await getFileCompressed('editPhoto_' + s);
+      if(v) out.photos[s] = v;
+    }catch(e){}
+  }
+  out.app_id = base.app_id || d.app_id;
+  out.type = base.type || d.type;
+  try{
+    var body = mkRow(out.app_id, out.type, out);
+    var r = await fetch(SUPA_URL + 'pending_apps?app_id=eq.' + encodeURIComponent(out.app_id), {method: 'PATCH', headers: H(), body: JSON.stringify(body)});
+    if(!r.ok) throw new Error(await r.text());
+    alert('Changes Saved');
+    await sync();
+    try{
+      var idx2 = PA.findIndex(function(x){ return x.app_id === out.app_id; });
+      if(idx2 >= 0) openApprove(idx2);
+    }catch(e){}
+  }catch(e){
+    alert('Save edit error: ' + e.message);
+  }
+}
 </script>
 </body></html>  
