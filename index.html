@@ -1293,4 +1293,126 @@ async function saveEdit(){
   }
 }
 </script>
+  <script>
+// EDIT FIX v2
+(function(){
+  var b = document.createElement('div');
+  b.setAttribute('data-editfix','1');
+  b.textContent = 'EDIT FIX v2 LIVE';
+  b.style.cssText = 'position:fixed;top:0;left:0;right:0;background:red;color:#fff;padding:8px;text-align:center;font-weight:bold;z-index:99999';
+  function put(){ if(document.body && !document.querySelector('[data-editfix]')) document.body.appendChild(b); }
+  if(document.body) put(); else document.addEventListener('DOMContentLoaded', put);
+})();
+
+async function mcFullPending2(appId){
+  try{
+    var r = await fetch(SUPA_URL + 'pending_apps?app_id=eq.' + encodeURIComponent(appId) + '&select=data', {headers: H()});
+    if(!r.ok) return null;
+    var rows = await r.json();
+    if(!rows.length) return null;
+    var d = rows[0].data;
+    if(typeof d === 'string'){ try{ d = JSON.parse(d); }catch(e){ return null; } }
+    return d;
+  }catch(e){ return null; }
+}
+
+var mcOldOpenApprove2 = window.openApprove;
+async function openApprove(idx){
+  try{
+    var it = null;
+    if(typeof PA !== 'undefined' && PA){
+      if(typeof idx === 'number') it = PA[idx];
+      else if(typeof idx === 'string'){
+        for(var i = 0; i < PA.length; i++){
+          var p = PA[i];
+          if(p && (p.app_id === idx || (p.data && typeof p.data === 'object' && p.data.app_id === idx))){ it = p; idx = i; break; }
+        }
+      }
+    }
+    if(!it && typeof curA !== 'undefined') it = curA;
+    var aid = it ? (it.app_id || (it.data && typeof it.data === 'object' && it.data.app_id)) : null;
+    if(aid){
+      var full = await mcFullPending2(aid);
+      if(full && full.photos){
+        var targets = [];
+        if(it) targets.push(it);
+        if(typeof curA !== 'undefined' && curA && targets.indexOf(curA) < 0) targets.push(curA);
+        targets.forEach(function(t){
+          t.photos = full.photos;
+          if(t.data && typeof t.data === 'object') t.data.photos = full.photos;
+          else if(typeof t.data === 'string'){
+            try{ var od = JSON.parse(t.data); od.photos = full.photos; t.data = JSON.stringify(od); }catch(e){}
+          }
+        });
+      }
+    }
+  }catch(e){}
+  return mcOldOpenApprove2.apply(this, arguments);
+}
+</script>
+  <script>
+// EDIT FIX v3: open first, load photos after
+(function(){
+  var b = document.createElement('div');
+  b.setAttribute('data-editfix3','1');
+  b.textContent = 'EDIT FIX v3 LIVE';
+  b.style.cssText = 'position:fixed;top:0;left:0;right:0;background:green;color:#fff;padding:8px;text-align:center;font-weight:bold;z-index:99999';
+  function put(){ if(document.body && !document.querySelector('[data-editfix3]')) document.body.appendChild(b); }
+  if(document.body) put(); else document.addEventListener('DOMContentLoaded', put);
+})();
+
+try{ if(typeof mcOldOpenApprove !== 'undefined' && mcOldOpenApprove) openApprove = mcOldOpenApprove; }catch(e){}
+try{ if(typeof mcOldOpenApprove !== 'undefined' && mcOldOpenApprove) window.openApprove = mcOldOpenApprove; }catch(e){}
+
+var mcOldOA3 = window.openApprove;
+async function openApprove(idx){
+  var r = mcOldOA3.apply(this, arguments);
+  mcLoadPhotosAfterOpen(idx);
+  return r;
+}
+
+function mcInjectPhotos(full){
+  if(!full || !full.photos) return;
+  Object.keys(full.photos).forEach(function(s){
+    var src = full.photos[s];
+    if(!src) return;
+    var els = document.querySelectorAll('div,span,p,td,label');
+    for(var i = 0; i < els.length; i++){
+      var el = els[i];
+      if(el.children.length <= 2 && el.textContent.indexOf(s) >= 0 && el.textContent.indexOf('NOT UPLOADED') >= 0){
+        var box = el.closest('div') || el;
+        box.innerHTML = '<div style="font-weight:bold">' + s + '</div><img src="' + src + '" style="width:100%;border-radius:8px;margin-top:6px">';
+        break;
+      }
+    }
+  });
+}
+
+async function mcLoadPhotosAfterOpen(idx){
+  try{
+    var aid = (typeof curA !== 'undefined' && curA) ? curA.app_id : null;
+    if(!aid && typeof idx === 'number' && typeof PA !== 'undefined' && PA[idx]) aid = PA[idx].app_id;
+    if(!aid) return;
+    var full = await mcFullPending2(aid);
+    if(full && full.photos){
+      try{ curA.photos = full.photos; }catch(e){}
+      mcInjectPhotos(full);
+    }
+  }catch(e){}
+}
+
+var mcLastInjected = '';
+setInterval(async function(){
+  try{
+    if(typeof curA === 'undefined' || !curA || !curA.app_id) return;
+    if(mcLastInjected === curA.app_id) return;
+    var full = await mcFullPending2(curA.app_id);
+    if(full && full.photos && Object.keys(full.photos).length){
+      mcLastInjected = curA.app_id;
+      try{ curA.photos = full.photos; }catch(e){}
+      mcInjectPhotos(full);
+    }
+  }catch(e){}
+}, 1500);
+</script>
 </body></html>  
