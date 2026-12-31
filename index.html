@@ -1221,4 +1221,82 @@ async function mcFindRow(appId){
 }
     
 </script>
+ <script>
+// EDIT SAVE FIX: load full first, never wipe photos
+async function openEdit(){
+  var d = curA;
+  if(!d) return;
+  try{
+    var idx0 = PA.indexOf(d);
+    if(idx0 >= 0){
+      var f = await loadFull(false, idx0);
+      if(f){ curA = f; d = f; }
+    }
+  }catch(e){}
+  var h = '<div style="padding:12px"><div style="background:#f8fafc;padding:12px;border-radius:10px;font-weight:900">EDIT MODE - all fields and photos</div>';
+  EDIT_KEYS.forEach(function(k){
+    var tp = (k === 'start_date' || k === 'end_date') ? 'date' : 'text';
+    h += '<div class="field"><label>' + k + '</label><input id="edit_' + k + '" type="' + tp + '" value="' + esc(d[k] || '').replace(/"/g, '&quot;') + '"></div>';
+  });
+  h += '<h4>Photos - choose new file only to replace that one</h4>';
+  editSlots(d).forEach(function(s){
+    h += '<div class="field"><label>' + s + '</label>' + (d.photos && d.photos[s] ? '<img src="' + d.photos[s] + '" style="width:100%;max-height:160px;object-fit:cover;border-radius:8px;margin-bottom:6px">' : '<div style="color:#dc2626;font-size:12px">NOT UPLOADED</div>') + '<input id="editPhoto_' + s + '" type="file" accept="image/*"></div>';
+  });
+  h += '<button onclick="saveEdit()" style="width:100%;background:#16a34a;color:#fff;padding:14px;border:none;border-radius:10px;font-weight:900">SAVE TO SUPABASE</button><button onclick="openApprove(PA.indexOf(curA))" style="width:100%;padding:12px;margin-top:8px;border:none;border-radius:10px">Cancel</button></div>';
+  document.getElementById('approveDetailContent').innerHTML = h;
+  window.scrollTo(0,0);
+}
+
+async function saveEdit(){
+  var d = curA;
+  if(!d) return;
+  try{
+    var full = null;
+    try{
+      var fr = await fetch(SUPA_URL + 'pending_apps?app_id=eq.' + encodeURIComponent(d.app_id) + '&select=data', {headers: H()});
+      if(fr.ok){
+        var rows = await fr.json();
+        if(rows && rows.length){
+          full = rows[0].data;
+          if(typeof full === 'string') full = JSON.parse(full);
+        }
+      }
+    }catch(e){}
+    var base = (full && full.photos && Object.keys(full.photos).length) ? full : ((d.photos && Object.keys(d.photos).length) ? d : null);
+    if(!base){
+      alert('Photos not loaded yet. Go back, open the record again, then tap Edit. Saving stopped to protect photos.');
+      return;
+    }
+    var out = Object.assign({}, base);
+    EDIT_KEYS.forEach(function(k){
+      var el = document.getElementById('edit_' + k);
+      if(el){
+        var v = el.value.trim();
+        if(v !== '') out[k] = v;
+      }
+    });
+    out.photos = Object.assign({}, base.photos || {});
+    var slots = [];
+    try{ slots = editSlots(out); }catch(e){}
+    if(!slots.length) slots = Object.keys(out.photos);
+    for(var i = 0; i < slots.length; i++){
+      var s = slots[i];
+      try{
+        var v = await getFileCompressed('editPhoto_' + s);
+        if(v && v.length > 1000) out.photos[s] = v;
+      }catch(e){}
+    }
+    out.app_id = base.app_id || d.app_id;
+    out.type = base.type || d.type;
+    var r = await fetch(SUPA_URL + 'pending_apps?app_id=eq.' + encodeURIComponent(out.app_id), {method: 'PATCH', headers: H(), body: JSON.stringify(mkRow(out.app_id, out.type, out))});
+    if(!r.ok) throw new Error(await r.text());
+    alert('Changes Saved');
+    out._full = 1;
+    var idx = PA.findIndex(function(x){ return x.app_id === out.app_id; });
+    if(idx >= 0){ PA[idx] = out; curA = out; openApprove(idx); }
+  }catch(e){
+    alert('Save edit error: ' + e.message);
+  }
+}
+</script> 
 </body></html>  
